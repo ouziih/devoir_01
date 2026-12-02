@@ -1,0 +1,113 @@
+.live-activities {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.live-activities__heading h2,
+.live-activities__card h3 {
+  margin: .35rem 0;
+}
+
+.live-activities__heading p,
+.live-activities__card p {
+  color: var(--color-muted, #5e625e);
+}
+
+.live-activities__form,
+.live-activities__card {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border, #d9d5ca);
+  border-radius: 1rem;
+  background: var(--color-surface, #fffdf7);
+}
+
+.live-activities__form > label {
+  display: grid;
+  gap: .45rem;
+  font-weight: 650;
+}
+
+.live-activities__form select,
+.live-activities__form textarea,
+.live-activities__option > input {
+  width: 100%;
+  padding: .7rem .8rem;
+  border: 1px solid var(--color-border, #c9c5bb);
+  border-radius: .55rem;
+  background: white;
+  font: inherit;
+}
+
+.live-activities__form textarea {
+  min-height: 6rem;
+  resize: vertical;
+}
+
+.live-activities__form fieldset {
+  display: grid;
+  gap: .7rem;
+  border: 0;
+  padding: 0;
+}
+
+.live-activities__form legend {
+  margin-bottom: .5rem;
+  font-weight: 700;
+}
+
+.live-activities__option {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.live-activities__choice {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.live-activities__option .live-activities__choice {
+  flex: 0 0 auto;
+}
+
+.live-activities__status {
+  display: inline-flex;
+  padding: .25rem .55rem;
+  border-radius: 999px;
+  background: #e8f5e9;
+  color: #27613b;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.live-activities__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.live-activities__analytics ul {
+  margin-bottom: 0;
+}
+
+.live-activities__error {
+  color: #a12d26;
+}
+
+@media (max-width: 640px) {
+  .live-activities__option {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+.teacher-live__create-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  grid-column: 1 / -1;
+}
