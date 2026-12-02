@@ -1,0 +1,395 @@
+.dashboard-role-page {
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 2.15rem,
+      rgba(212, 73, 26, 0.16) 2.15rem 2.2rem,
+      transparent 2.2rem
+    ),
+    repeating-linear-gradient(
+      180deg,
+      var(--c-card) 0 31px,
+      rgba(31, 63, 214, 0.08) 32px 33px
+    );
+  margin: 0 auto;
+  max-width: 1180px;
+  min-height: 740px;
+  padding: clamp(1.2rem, 3vw, 2rem) clamp(1rem, 3vw, 2.2rem)
+    clamp(1.8rem, 4vw, 2.8rem) clamp(2.6rem, 5vw, 3.6rem);
+  position: relative;
+  width: 100%;
+}
+
+.dashboard-role-page__binder {
+  background:
+    radial-gradient(
+      circle,
+      var(--c-paper) 0 0.19rem,
+      var(--c-graphite-30) 0.2rem 0.25rem,
+      transparent 0.27rem
+    )
+    center top / 0.7rem 2rem repeat-y;
+  bottom: 1.5rem;
+  left: 0.65rem;
+  pointer-events: none;
+  position: absolute;
+  top: 1.7rem;
+  width: 0.7rem;
+}
+
+.dashboard-role-page__welcome {
+  align-items: center;
+  border-bottom: 1px dashed var(--c-graphite-30);
+  display: flex;
+  gap: 1.5rem;
+  justify-content: space-between;
+  margin: 0 0 1.6rem;
+  padding: 0.35rem 0 1.2rem;
+}
+
+.dashboard-role-page__welcome h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 4vw, 3.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-role-page__welcome p {
+  color: var(--c-graphite-60);
+  font-size: 1.05rem;
+  margin: 0.45rem 0 0;
+  max-width: 590px;
+}
+
+.dashboard-role-page__kicker {
+  background: linear-gradient(transparent 62%, rgba(255, 230, 94, 0.62) 62% 92%, transparent 92%);
+  color: var(--c-graphite);
+  display: block;
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  width: fit-content;
+}
+
+.dashboard-role-page__action {
+  background: #fff3b0;
+  color: var(--c-graphite);
+  flex: 0 0 auto;
+}
+
+.dashboard-metrics {
+  border-bottom: 1px dashed var(--c-graphite-30);
+  border-top: 1px dashed var(--c-graphite-30);
+  display: grid;
+  gap: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  margin-bottom: 2rem;
+}
+
+.dashboard-role-page--learner .dashboard-metrics {
+  grid-template-columns: minmax(0, 320px);
+}
+
+.dashboard-metric {
+  min-height: 125px;
+  padding: 0.8rem 1rem;
+}
+
+.dashboard-metric:not(:last-child) {
+  border-right: 1px dashed var(--c-graphite-30);
+}
+
+.dashboard-metric__top {
+  min-height: 1.4rem;
+}
+
+.dashboard-metric__label {
+  background: linear-gradient(transparent 68%, rgba(255, 230, 94, 0.45) 68% 94%, transparent 94%);
+  color: var(--c-graphite-60);
+  display: inline-block;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+}
+
+.dashboard-metric__value {
+  color: var(--c-graphite);
+  display: block;
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3vw, 2.7rem);
+  line-height: 1;
+  margin-top: 0.55rem;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-metric__detail {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin: 0.35rem 0 0;
+}
+
+.dashboard-metric--loading .dashboard-metric__value,
+.dashboard-metric--error .dashboard-metric__value,
+.dashboard-metric--unavailable .dashboard-metric__value {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+
+.dashboard-notice {
+  background: #fff5c9;
+  border: 1px solid rgba(42, 42, 46, 0.18);
+  box-shadow: 2px 3px 0 rgba(42, 42, 46, 0.1);
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.05rem 1.2rem;
+  position: relative;
+  transform: rotate(-0.4deg);
+}
+
+.dashboard-notice__topline {
+  align-items: center;
+  display: flex;
+  gap: 0.45rem;
+}
+
+.dashboard-notice__status {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 73, 26, 0.5);
+  text-decoration-thickness: 0.35em;
+  text-transform: uppercase;
+  text-underline-offset: -0.18em;
+}
+
+.dashboard-notice h2 {
+  font-family: var(--font-title);
+  font-size: 1.55rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.dashboard-notice p {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 760px;
+}
+
+.dashboard-role-page__section {
+  margin-top: 1.8rem;
+}
+
+.dashboard-role-page__section-heading {
+  align-items: baseline;
+  border-bottom: 1px dashed var(--c-graphite-30);
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.45rem;
+}
+
+.dashboard-role-page__section-heading h2 {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 3vw, 2.2rem);
+  margin: 0;
+}
+
+.dashboard-role-page__section-heading a {
+  color: var(--c-blue);
+  font-family: var(--font-lesson);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.dashboard-role-page__course-list {
+  display: grid;
+  gap: 0.4rem 1.6rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-role-page__course {
+  min-width: 0;
+  padding: 0.65rem 0.35rem 0.8rem;
+}
+
+.dashboard-role-page--admin .dashboard-role-page__course-list {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dashboard-role-page--admin .dashboard-role-page__activity-list .dashboard-role-page__course {
+  border-bottom: 1px dashed var(--c-graphite-30);
+  display: grid;
+  gap: 0.3rem 0.8rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.dashboard-role-page--admin .dashboard-role-page__activity-list strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-role-page--admin .dashboard-role-page__activity-list time {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.8rem;
+  grid-column: 1 / -1;
+}
+
+.dashboard-role-page__course-topline {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.25rem;
+}
+
+.dashboard-role-page__course-status {
+  background: linear-gradient(transparent 34%, rgba(255, 230, 94, 0.65) 34% 96%, transparent 96%);
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  transform: rotate(-1deg);
+}
+
+.dashboard-role-page__course h3 {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-role-page__course p {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  margin: 0.4rem 0 0;
+}
+
+.dashboard-role-page__notice-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-role-page__feedback {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  margin: 0;
+}
+
+.dashboard-role-page__feedback--error {
+  color: #a32616;
+}
+
+.dashboard-role-page {
+  animation: dashboard-page-enter 320ms ease-out both;
+}
+
+.dashboard-metric,
+.dashboard-role-page__course,
+.dashboard-notice {
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+.dashboard-role-page__course:hover {
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 2px 3px 0 rgba(42, 42, 46, 0.08);
+  transform: translateY(-2px);
+}
+
+.dashboard-notice:hover {
+  box-shadow: 4px 5px 0 rgba(42, 42, 46, 0.15);
+  transform: rotate(0) translateY(-2px);
+}
+
+@keyframes dashboard-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .dashboard-role-page {
+    padding-left: 2.6rem;
+  }
+
+  .dashboard-role-page__welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-role-page__action {
+    width: 100%;
+  }
+
+  .dashboard-role-page__notice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-role-page {
+    animation: none;
+  }
+
+  .dashboard-metric,
+  .dashboard-role-page__course,
+  .dashboard-notice {
+    transition: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard-role-page {
+    min-height: 0;
+    padding: 1.2rem 0.8rem 1.8rem 2.2rem;
+  }
+
+  .dashboard-role-page__binder {
+    left: 0.45rem;
+  }
+
+  .dashboard-role-page--learner .dashboard-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-metric:not(:last-child) {
+    border-bottom: 1px dashed var(--c-graphite-30);
+    border-right: 0;
+  }
+
+  .dashboard-role-page__section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-role-page__course-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

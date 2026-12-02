@@ -1,0 +1,52 @@
+.course-list-item {
+  background: var(--c-card);
+  min-width: 0;
+  padding: 1.35rem;
+}
+
+.course-list-item__meta {
+  align-items: baseline;
+  color: var(--c-graphite-60);
+  display: flex;
+  flex-wrap: wrap;
+  font-family: var(--font-lesson);
+  font-size: 0.82rem;
+  gap: 0.6rem 1rem;
+  justify-content: space-between;
+}
+
+.course-list-item__label {
+  background: linear-gradient(transparent 45%, rgba(255, 230, 94, 0.65) 45% 95%, transparent 95%);
+  color: var(--c-graphite);
+  font-weight: 700;
+  padding: 0.1rem 0.3rem;
+  transform: rotate(-1deg);
+}
+
+.course-list-item h2 {
+  font-family: var(--font-title);
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  line-height: 1.05;
+  margin: 0.8rem 0 0;
+  overflow-wrap: anywhere;
+}
+
+.course-list-item p {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0.55rem 0 0;
+}
+
+.course-list-item__link {
+  color: var(--c-blue);
+  display: inline-flex;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  text-underline-offset: 3px;
+}
+

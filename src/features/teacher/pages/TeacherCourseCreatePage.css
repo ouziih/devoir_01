@@ -1,0 +1,32 @@
+.teacher-course-create__form {
+  display: grid;
+  gap: 1rem;
+  max-width: 760px;
+  padding: clamp(1.2rem, 3vw, 2rem);
+}
+
+.teacher-course-create__form label {
+  color: var(--c-graphite);
+  display: grid;
+  font-family: var(--font-title);
+  font-weight: 700;
+  gap: 0.4rem;
+}
+
+.teacher-course-create__form input,
+.teacher-course-create__form textarea,
+.teacher-course-create__form select,
+.teacher-course-create__form textarea {
+  background: var(--c-paper);
+  border: 1px solid var(--c-graphite-30);
+  border-radius: 4px;
+  color: var(--c-graphite);
+  font: inherit;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+
+.teacher-course-create__form button {
+  justify-self: start;
+}

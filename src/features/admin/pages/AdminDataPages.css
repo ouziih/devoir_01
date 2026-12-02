@@ -1,0 +1,63 @@
+.admin-data-pages__filters {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.admin-data-pages__filters label {
+  display: grid;
+  flex: 1 1 14rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  gap: 0.35rem;
+}
+
+.admin-data-pages__filters input,
+.admin-data-pages__filters select {
+  background: var(--c-paper);
+  border: 1px solid var(--c-graphite-30);
+  border-radius: 4px;
+  color: var(--c-graphite);
+  font: inherit;
+  min-height: 2.7rem;
+  padding: 0.55rem 0.7rem;
+  width: 100%;
+}
+
+.admin-data-pages__list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.admin-data-pages__card {
+  background:
+    repeating-linear-gradient(
+      180deg,
+      var(--c-card) 0 30px,
+      rgba(31, 63, 214, 0.06) 31px 32px
+    );
+  padding: 1rem 1.2rem;
+}
+
+.admin-data-pages__card h2 {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  margin: 0.35rem 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-data-pages__card p,
+.admin-data-pages__card small {
+  color: var(--c-graphite-60);
+  font-family: var(--font-lesson);
+  margin: 0.25rem 0;
+}
+
+.admin-data-pages__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
