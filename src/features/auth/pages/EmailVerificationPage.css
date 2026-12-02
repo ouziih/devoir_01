@@ -1,0 +1,28 @@
+.email-verification-page__card {
+  background: var(--c-card);
+  border: 1.5px solid var(--c-graphite);
+  border-radius: 9px 13px 8px 11px;
+  box-shadow: 5px 7px 0 rgba(42, 42, 46, 0.13);
+  margin: 0 auto;
+  max-width: 620px;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  transform: rotate(-0.25deg);
+}
+
+.email-verification-page__card h1 {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0 0 1rem;
+}
+
+.email-verification-page__message {
+  margin: 0 0 1.5rem;
+}
+
+.email-verification-page__message--error {
+  color: #a32d20;
+}
+
+.email-verification-page__message--success {
+  color: #286044;
+}
