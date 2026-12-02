@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>403 Accès Refusé · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body class="public-notebook">
+
+  <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+    <header style="padding: 1.5rem 2.5rem;">
+      <a href="index.html" style="font-family: var(--font-title); font-size: 2rem; font-weight: 700; color: var(--c-graphite); text-decoration: none;">
+        ← Cahier de Croquis
+      </a>
+    </header>
+
+    <main style="max-width: 600px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; text-align: center;">
+      <div class="sk card-tilt-1" style="padding: 3.5rem 2.5rem; position: relative;">
+        <div class="scotch"></div>
+        
+        <!-- Doodle Cadenas au crayon -->
+        <svg class="doodle" viewBox="0 0 100 100" style="width: 130px; height: 130px; margin: 0 auto 1.5rem;">
+          <!-- Corps cadenas -->
+          <rect x="25" y="45" width="50" height="42" rx="6" fill="#FBF8EE" stroke="var(--c-graphite)" stroke-width="3" />
+          <!-- Anse cadenas -->
+          <path d="M 35 45 L 35 30 C 35 15, 65 15, 65 30 L 65 45" fill="none" stroke="var(--c-graphite)" stroke-width="4" stroke-linecap="round" />
+          <!-- Serrure -->
+          <circle cx="50" cy="62" r="5" fill="var(--c-orange)" />
+          <polygon points="48,65 52,65 54,75 46,75" fill="var(--c-orange)" />
+          <!-- Hachures d'alerte -->
+          <line x1="28" y1="80" x2="38" y2="80" stroke="var(--c-orange)" stroke-width="2" />
+          <line x1="62" y1="80" x2="72" y2="80" stroke="var(--c-orange)" stroke-width="2" />
+        </svg>
+
+        <div class="annotation-orange" style="margin-bottom: 0.5rem; justify-content: center;">
+          ✕ Accès Verrouillé
+        </div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 0.75rem;">Erreur 403</h1>
+        <p style="font-size: 1.35rem; color: var(--c-graphite); margin-bottom: 2rem;">
+          Cette page ou cet atelier requiert des privilèges particuliers (Enseignant ou Administrateur). Votre rôle actuel ne vous permet pas de consulter ce feuillet.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-primary">Revenir à l'accueil</a>
+          <a href="connexion.html" class="btn btn-outline">Se reconnecter avec un autre rôle</a>
+        </div>
+      </div>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">
+      Cahier de Croquis · Page sécurisée
+    </footer>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

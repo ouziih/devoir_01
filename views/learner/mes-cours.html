@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Cours Inscrits · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Mon Cahier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>🏠</span> <span>Tableau de bord</span></a></li>
+          <li><a href="catalogue.html" class="sidebar-link"><span>📚</span> <span>Catalogue des cours</span></a></li>
+          <li><a href="mes-cours.html" class="sidebar-link active"><span>✏️</span> <span>Mes cours inscrits</span></a></li>
+          <li><a href="progression.html" class="sidebar-link"><span>📈</span> <span>Ma progression</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🎥</span> <span>Salle de visio</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="catalogue.html" class="btn btn-primary btn-sm" style="width: 100%; text-align: center;">+ Explorer d'autres cours</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Mes Cours & Formations</h2>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <div class="sketch-avatar">TP</div>
+          <span style="font-family: var(--font-title); font-size: 1.3rem;">Thomas Pastel</span>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Accès illimité à vos modules</div>
+            <h1 style="font-size: 3rem;">Mes Formations en Cours</h1>
+          </div>
+          <a href="catalogue.html" class="btn btn-outline btn-sm">+ Découvrir le catalogue</a>
+        </div>
+
+        <!-- Grille des cours inscrits -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2.5rem;">
+          
+          <!-- Cours 1 : React Concept Lab -->
+          <div class="sk card-tilt-1 card-interactive" style="padding: 2.25rem;">
+            <div class="scotch"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="sticker sticker-accepted">Inscrit ✓</span>
+              <span style="font-family: var(--font-title); font-size: 1.3rem; color: var(--c-blue); font-weight: 700;">60% complété</span>
+            </div>
+
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">
+              React Concept Lab & Architecture Frontend
+            </h2>
+            <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+              Enseignant : Dr. Aly Tall Niang · 3 modules · 5 leçons
+            </p>
+
+            <!-- Progression (lesson_progress) -->
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: 0.35rem;">
+                <span>Progression : 3 / 5 leçons complétées</span>
+                <strong>60%</strong>
+              </div>
+              <div class="sketch-progress">
+                <div class="sketch-progress-bar" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <div style="background: var(--c-paper); border: 1.5px dashed var(--c-graphite); border-radius: 6px; padding: 0.85rem; margin-bottom: 1.5rem;">
+              <div style="font-size: 0.95rem; color: var(--c-graphite-60);">Prochaine leçon :</div>
+              <strong style="font-size: 1.15rem;">Leçon 4 : useState, cycle de vie et gestion d'événements</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <a href="cours-detail.html?id=crs-react-01" class="btn btn-outline btn-sm">Syllabus</a>
+              <a href="lecon.html?id=crs-react-01&lid=les-r4" class="btn btn-primary">Continuer la leçon 4 →</a>
+            </div>
+          </div>
+
+          <!-- Cours 2 : Algorithmes -->
+          <div class="sk card-tilt-2 card-interactive" style="padding: 2.25rem;">
+            <div class="scotch"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <span class="sticker sticker-accepted">Inscrit ✓</span>
+              <span style="font-family: var(--font-title); font-size: 1.3rem; color: var(--c-blue); font-weight: 700;">0% débuté</span>
+            </div>
+
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">
+              Algorithmique, Structures de Données & Complexité
+            </h2>
+            <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+              Enseignant : Dr. Aly Tall Niang · 2 modules · 4 leçons
+            </p>
+
+            <div style="margin-bottom: 1.5rem;">
+              <div style="display: flex; justify-content: space-between; font-size: 1.05rem; margin-bottom: 0.35rem;">
+                <span>Progression : 0 / 4 leçons</span>
+                <strong>0%</strong>
+              </div>
+              <div class="sketch-progress">
+                <div class="sketch-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div style="background: var(--c-paper); border: 1.5px dashed var(--c-graphite); border-radius: 6px; padding: 0.85rem; margin-bottom: 1.5rem;">
+              <div style="font-size: 0.95rem; color: var(--c-graphite-60);">Première étape :</div>
+              <strong style="font-size: 1.15rem;">Leçon 1 : Notations Asymptotiques et Récursivité</strong>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <a href="cours-detail.html?id=crs-algo-02" class="btn btn-outline btn-sm">Syllabus</a>
+              <a href="cours-detail.html?id=crs-algo-02" class="btn btn-primary">Démarrer le cours →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap');
+
+:root {
+  --c-paper: #f6f1e4;
+  --c-card: #fbf8ee;
+  --c-graphite: #2a2a2e;
+  --c-graphite-60: rgba(42, 42, 46, 0.6);
+  --c-graphite-30: rgba(42, 42, 46, 0.2);
+  --c-blue: #1f3fd6;
+  --c-orange: #d4491a;
+  --c-green: #c9f26b;
+  --font-title: 'Caveat', cursive, sans-serif;
+  --font-body: 'Patrick Hand', cursive, sans-serif;
+  --font-lesson: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --radius-sketch: 6px 12px 5px 14px;
+}

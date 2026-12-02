@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gérer le Cours · Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+  <style>
+    .module-card {
+      background: var(--c-card);
+      border: 2px solid var(--c-graphite);
+      border-radius: 8px 12px 7px 11px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px dashed var(--c-graphite-30);
+      margin-bottom: 1rem;
+    }
+    .lesson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: var(--c-paper);
+      border: 1.5px solid var(--c-graphite);
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+    .drag-handle {
+      cursor: grab;
+      user-select: none;
+      font-size: 1.3rem;
+      color: var(--c-graphite-60);
+      padding-right: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Espace Prof</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>📊</span> <span>Tableau de bord</span></a></li>
+          <li><a href="cours-liste.html" class="sidebar-link active"><span>📖</span> <span>Mes cours & leçons</span></a></li>
+          <li><a href="cours-nouveau.html" class="sidebar-link"><span>✏️</span> <span>Nouveau cours</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Planning des visios</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🔴</span> <span>Salle hôte live</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="cours-liste.html" class="btn btn-outline btn-sm">← Revenir aux cours</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <a href="cours-liste.html" style="font-family: var(--font-title); font-size: 1.3rem;">← Retour à la liste</a>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <span class="sticker sticker-published">● Publié</span>
+          <a href="../learner/cours-detail.html?id=crs-react-01" class="btn btn-outline btn-sm">Aperçu apprenant ↗</a>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Titre du cours -->
+        <div style="margin-bottom: 2rem;">
+          <div class="annotation-orange">✏ Éditeur de modules & gestion directe des apprenants</div>
+          <h1 style="font-size: 3.25rem;">React Concept Lab & Architecture Frontend</h1>
+          <p style="font-size: 1.25rem; color: var(--c-graphite-60);">
+            3 modules · 5 leçons · 26 apprenants inscrits · ID: <code>crs-react-01</code>
+          </p>
+        </div>
+
+        <!-- Onglets en languettes de classeur -->
+        <div class="sketch-tabs" role="tablist">
+          <button class="sketch-tab active" data-tab="tab-infos" role="tab">1. Informations générales</button>
+          <button class="sketch-tab" data-tab="tab-modules" role="tab">2. Modules & Leçons (Éditeur)</button>
+          <button class="sketch-tab" data-tab="tab-inscriptions" role="tab">3. Inscriptions & Apprenants</button>
+          <button class="sketch-tab" data-tab="tab-avancement" role="tab">4. Avancement (lesson_progress)</button>
+        </div>
+
+        <!-- CONTENU ONGLET 1 : INFOS DU COURS (table courses) -->
+        <div id="tab-infos" class="tab-pane">
+          <div class="sk card-tilt-1" style="padding: 2.5rem; position: relative; max-width: 900px;">
+            <div class="scotch"></div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Fiche Descriptive du Cours</h2>
+
+            <form onsubmit="event.preventDefault(); showSketchToast('Modifications du cours enregistrées au stylo bleu !');">
+              <div class="field-group">
+                <label class="field-label" for="edit-title">Titre du cours (VARCHAR)</label>
+                <input type="text" id="edit-title" class="field-input" value="React Concept Lab & Architecture Frontend">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="edit-desc">Description (TEXT)</label>
+                <textarea id="edit-desc" class="field-textarea">26 ateliers en JavaScript moderne et composants réutilisables. Composition, gestion d'état, effets, hooks personnalisés et architecture frontend déclarative.</textarea>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="field-group">
+                  <label class="field-label" for="edit-status">Statut (ENUM)</label>
+                  <select id="edit-status" class="field-select">
+                    <option value="published" selected>● Publié (accessible aux apprenants)</option>
+                    <option value="draft">✎ Brouillon (masqué)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="edit-teacher">Enseignant responsable (teacher_id)</label>
+                  <input type="text" id="edit-teacher" class="field-input" value="Dr. Aly Tall Niang (u-prof-01)" readonly style="background: #EAE3CF;">
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem; border-top: 2px dashed var(--c-graphite-30); padding-top: 1.5rem;">
+                <button type="submit" class="btn btn-primary">Enregistrer les modifications</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- CONTENU ONGLET 2 : MODULES & LEÇONS (tables modules & lessons) -->
+        <div id="tab-modules" class="tab-pane" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h2 style="font-size: 2.2rem;">Programme (Modules & Leçons)</h2>
+              <p style="color: var(--c-graphite-60);">Ordonnancement numérique (order INT) et supports de cours.</p>
+            </div>
+            <button class="btn btn-primary btn-sm" data-modal-target="modal-new-module">+ Ajouter un module</button>
+          </div>
+
+          <div id="modules-container">
+            <!-- Module 1 -->
+            <div class="module-card">
+              <div class="module-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">☰</span>
+                  <h3 style="font-size: 1.6rem; color: var(--c-blue); margin: 0;">
+                    Module 1 : Démarrer avec React et JSX (Ordre: 1)
+                  </h3>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-secondary btn-sm" data-modal-target="modal-new-lesson">+ Ajouter une leçon</button>
+                  <button class="btn btn-outline btn-sm">Modifier</button>
+                </div>
+              </div>
+
+              <div class="lesson-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <span class="sticker sticker-valid">Ordre 1</span>
+                  <strong>Introduction aux composants fonctionnels et JSX</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 0.95rem; color: var(--c-graphite-60);">UUID: les-r1</span>
+                  <button class="btn btn-outline btn-sm">Éditer</button>
+                  <button class="btn btn-danger btn-sm" onclick="showSketchToast('Leçon supprimée.')">×</button>
+                </div>
+              </div>
+
+              <div class="lesson-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <span class="sticker sticker-valid">Ordre 2</span>
+                  <strong>Découper l'interface en briques réutilisables</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 0.95rem; color: var(--c-graphite-60);">UUID: les-r2</span>
+                  <button class="btn btn-outline btn-sm">Éditer</button>
+                  <button class="btn btn-danger btn-sm" onclick="showSketchToast('Leçon supprimée.')">×</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Module 2 -->
+            <div class="module-card">
+              <div class="module-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">☰</span>
+                  <h3 style="font-size: 1.6rem; color: var(--c-blue); margin: 0;">
+                    Module 2 : Transmettre des données et réagir aux événements (Ordre: 2)
+                  </h3>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-secondary btn-sm" data-modal-target="modal-new-lesson">+ Ajouter une leçon</button>
+                  <button class="btn btn-outline btn-sm">Modifier</button>
+                </div>
+              </div>
+
+              <div class="lesson-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <span class="sticker sticker-valid">Ordre 1</span>
+                  <strong>Props, typage et immutabilité des flux de données</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 0.95rem; color: var(--c-graphite-60);">UUID: les-r3</span>
+                  <button class="btn btn-outline btn-sm">Éditer</button>
+                  <button class="btn btn-danger btn-sm" onclick="showSketchToast('Leçon supprimée.')">×</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Module 3 -->
+            <div class="module-card">
+              <div class="module-header">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">☰</span>
+                  <h3 style="font-size: 1.6rem; color: var(--c-blue); margin: 0;">
+                    Module 3 : Partager l'état et utiliser les effets (Ordre: 3)
+                  </h3>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-secondary btn-sm" data-modal-target="modal-new-lesson">+ Ajouter une leçon</button>
+                  <button class="btn btn-outline btn-sm">Modifier</button>
+                </div>
+              </div>
+
+              <div class="lesson-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <span class="sticker sticker-valid">Ordre 1</span>
+                  <strong>useState, cycle de vie et gestion d'événements</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 0.95rem; color: var(--c-graphite-60);">UUID: les-r4</span>
+                  <button class="btn btn-outline btn-sm">Éditer</button>
+                  <button class="btn btn-danger btn-sm" onclick="showSketchToast('Leçon supprimée.')">×</button>
+                </div>
+              </div>
+
+              <div class="lesson-item">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <span class="drag-handle">⋮⋮</span>
+                  <span class="sticker sticker-valid">Ordre 2</span>
+                  <strong>useEffect : synchronisation et nettoyage des effets de bord</strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                  <span style="font-size: 0.95rem; color: var(--c-graphite-60);">UUID: les-r5</span>
+                  <button class="btn btn-outline btn-sm">Éditer</button>
+                  <button class="btn btn-danger btn-sm" onclick="showSketchToast('Leçon supprimée.')">×</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENU ONGLET 3 : INSCRIPTIONS & APPRENANTS (table enrollments) -->
+        <!-- RÈGLE MÉTIER : Un professeur n'a pas à valider une inscription, mais il peut inscrire lui-même un apprenant ! -->
+        <div id="tab-inscriptions" class="tab-pane" style="display: none;">
+          <div class="sk" style="padding: 2rem;">
+            <div class="scotch scotch-left"></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem;">
+              <div>
+                <h2 style="font-size: 2.2rem; margin: 0;">Apprenants Inscrits au Cours</h2>
+                <p style="color: var(--c-graphite-60); margin: 0.25rem 0 0;">
+                  Les inscriptions sont directes. Vous pouvez inscrire manuellement de nouveaux apprenants à tout moment.
+                </p>
+              </div>
+              <button class="btn btn-primary" data-modal-target="modal-enroll-student">
+                + Inscrire un apprenant
+              </button>
+            </div>
+
+            <div class="sketch-table-wrapper">
+              <table class="sketch-table">
+                <thead>
+                  <tr>
+                    <th>Apprenant</th>
+                    <th>Email</th>
+                    <th>Date d'inscription</th>
+                    <th>Statut</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="teacher-enrollments-list">
+                  <tr id="enr-row-1">
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="sketch-avatar">TP</div>
+                        <strong>Thomas Pastel</strong>
+                      </div>
+                    </td>
+                    <td>thomas.pastel@cahier.edu</td>
+                    <td>04 oct. 2026</td>
+                    <td><span class="sticker sticker-accepted">Inscrit ✓</span></td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-danger btn-sm" onclick="removeStudent('enr-row-1', 'Thomas Pastel')">Désinscrire</button>
+                    </td>
+                  </tr>
+
+                  <tr id="enr-row-2">
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="sketch-avatar">AF</div>
+                        <strong>Amélie Fusain</strong>
+                      </div>
+                    </td>
+                    <td>amelie.fusain@cahier.edu</td>
+                    <td>05 oct. 2026</td>
+                    <td><span class="sticker sticker-accepted">Inscrite ✓</span></td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-danger btn-sm" onclick="removeStudent('enr-row-2', 'Amélie Fusain')">Désinscrire</button>
+                    </td>
+                  </tr>
+
+                  <tr id="enr-row-3">
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 0.65rem;">
+                        <div class="sketch-avatar">JA</div>
+                        <strong>Julien Aquarelle</strong>
+                      </div>
+                    </td>
+                    <td>julien.aquarelle@cahier.edu</td>
+                    <td>18 oct. 2026</td>
+                    <td><span class="sticker sticker-accepted">Inscrit ✓</span></td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-danger btn-sm" onclick="removeStudent('enr-row-3', 'Julien Aquarelle')">Désinscrire</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENU ONGLET 4 : SUIVI DE L'AVANCEMENT (table lesson_progress) -->
+        <div id="tab-avancement" class="tab-pane" style="display: none;">
+          <div class="sk card-tilt-1" style="padding: 2rem;">
+            <div class="scotch"></div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Suivi de l'Avancement des Apprenants</h2>
+            <p style="color: var(--c-graphite-60); margin-bottom: 1.5rem;">
+              Données issues de la table <code>lesson_progress</code> (leçons complétées / total des leçons).
+            </p>
+
+            <div class="sketch-table-wrapper">
+              <table class="sketch-table">
+                <thead>
+                  <tr>
+                    <th>Apprenant</th>
+                    <th>Leçons Validées (is_completed)</th>
+                    <th>Progression Globale</th>
+                    <th>Dernière validation</th>
+                    <th style="text-align: right;">Cahier</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Thomas Pastel</strong></td>
+                    <td>3 / 5 leçons</td>
+                    <td style="min-width: 180px;">
+                      <div style="font-size: 0.95rem; margin-bottom: 2px;">60%</div>
+                      <div class="sketch-progress">
+                        <div class="sketch-progress-bar" style="width: 60%;"></div>
+                      </div>
+                    </td>
+                    <td>08 oct. à 10:15</td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-outline btn-sm" onclick="showSketchToast('Cahier de Thomas ouvert.');">Consulter</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Amélie Fusain</strong></td>
+                    <td>1 / 5 leçons</td>
+                    <td style="min-width: 180px;">
+                      <div style="font-size: 0.95rem; margin-bottom: 2px;">20%</div>
+                      <div class="sketch-progress">
+                        <div class="sketch-progress-bar" style="width: 20%;"></div>
+                      </div>
+                    </td>
+                    <td>06 oct. à 11:00</td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-outline btn-sm" onclick="showSketchToast('Cahier d\'Amélie ouvert.');">Consulter</button>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td><strong>Julien Aquarelle</strong></td>
+                    <td>0 / 5 leçons</td>
+                    <td style="min-width: 180px;">
+                      <div style="font-size: 0.95rem; margin-bottom: 2px;">0%</div>
+                      <div class="sketch-progress">
+                        <div class="sketch-progress-bar" style="width: 0%;"></div>
+                      </div>
+                    </td>
+                    <td>Pas encore débuté</td>
+                    <td style="text-align: right;">
+                      <button class="btn btn-outline btn-sm" onclick="showSketchToast('Aucun devoir rendu.');">Consulter</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALE : Inscrire un apprenant par l'enseignant (Direct Enrollment) -->
+  <div id="modal-enroll-student" class="sketch-modal-overlay">
+    <div class="sketch-modal-sheet">
+      <div class="scotch"></div>
+      <button class="modal-close">×</button>
+      <h2>Inscrire un apprenant au cours</h2>
+      <p style="color: var(--c-graphite-60); margin: 0.5rem 0 1.25rem;">
+        Sélectionnez un apprenant ou entrez son adresse email pour l'inscrire immédiatement à votre cours.
+      </p>
+
+      <form id="form-enroll" onsubmit="handleDirectEnrollment(event)">
+        <div class="field-group">
+          <label class="field-label" for="select-learner">Choisir un apprenant enregistré</label>
+          <select id="select-learner" class="field-select">
+            <option value="Camille Graphique (camille.graphique@cahier.edu)">Camille Graphique — camille.graphique@cahier.edu</option>
+            <option value="Karim Diallo (karim.diallo@cahier.edu)">Karim Diallo — karim.diallo@cahier.edu</option>
+            <option value="Fatou Sow (fatou.sow@cahier.edu)">Fatou Sow — fatou.sow@cahier.edu</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-email-manual">Ou inscrire par adresse e-mail</label>
+          <input type="email" id="input-email-manual" class="field-input" placeholder="nouvel.apprenant@cahier.edu">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-enroll-student')">Annuler</button>
+          <button type="submit" class="btn btn-primary">Valider l'inscription →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modale Ajout de Module -->
+  <div id="modal-new-module" class="sketch-modal-overlay">
+    <div class="sketch-modal-sheet">
+      <div class="scotch"></div>
+      <button class="modal-close">×</button>
+      <h2>Ajouter un nouveau module</h2>
+      <div class="field-group" style="margin-top: 1rem;">
+        <label class="field-label">Titre du module (VARCHAR)</label>
+        <input type="text" class="field-input" placeholder="ex: Module 4 : Hooks personnalisés et Context API">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Ordre d'affichage (INT)</label>
+        <input type="number" class="field-input" value="4">
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+        <button class="btn btn-outline" onclick="closeModal('modal-new-module')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-new-module'); showSketchToast('Module créé et inséré dans la base !');">Créer le module</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Ajout de Leçon -->
+  <div id="modal-new-lesson" class="sketch-modal-overlay">
+    <div class="sketch-modal-sheet">
+      <div class="scotch"></div>
+      <button class="modal-close">×</button>
+      <h2>Créer une leçon</h2>
+      
+      <div class="field-group" style="margin-top: 1rem;">
+        <label class="field-label">Titre de la leçon (VARCHAR)</label>
+        <input type="text" class="field-input" placeholder="ex: Optimiser les re-rendus avec useMemo et useCallback">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Ordre dans le module (INT)</label>
+        <input type="number" class="field-input" value="3">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Contenu textuel du cours (TEXT)</label>
+        <textarea class="field-textarea" placeholder="Rédigez le texte de la leçon..."></textarea>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+        <button class="btn btn-outline" onclick="closeModal('modal-new-lesson')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-new-lesson'); showSketchToast('Leçon créée et rattachée au module !');">Enregistrer la leçon</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    function removeStudent(rowId, studentName) {
+      if (confirm(`Êtes-vous sûr de vouloir désinscrire ${studentName} de ce cours ?`)) {
+        document.getElementById(rowId).remove();
+        showSketchToast(`${studentName} a été désinscrit du cours.`);
+      }
+    }
+
+    function handleDirectEnrollment(e) {
+      e.preventDefault();
+      const select = document.getElementById("select-learner");
+      const manual = document.getElementById("input-email-manual").value.trim();
+      const learnerInfo = manual ? manual : select.value;
+      const name = learnerInfo.split(" (")[0] || learnerInfo;
+      const email = manual || (learnerInfo.includes("(") ? learnerInfo.split("(")[1].replace(")", "") : learnerInfo);
+
+      const tableBody = document.getElementById("teacher-enrollments-list");
+      const newRow = document.createElement("tr");
+      const rowId = "enr-" + Date.now();
+      newRow.id = rowId;
+      newRow.innerHTML = `
+        <td>
+          <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <div class="sketch-avatar" style="background:#C9F26B;">${name.substring(0, 2).toUpperCase()}</div>
+            <strong>${name}</strong>
+          </div>
+        </td>
+        <td>${email}</td>
+        <td>Aujourd'hui</td>
+        <td><span class="sticker sticker-accepted">Inscrit ✓</span></td>
+        <td style="text-align: right;">
+          <button class="btn btn-danger btn-sm" onclick="removeStudent('${rowId}', '${name}')">Désinscrire</button>
+        </td>
+      `;
+      tableBody.appendChild(newRow);
+      closeModal("modal-enroll-student");
+      showSketchToast(`✓ ${name} a été inscrit directement au cours !`);
+    }
+  </script>
+</body>
+</html>

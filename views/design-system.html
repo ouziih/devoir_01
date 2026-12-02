@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System · Cahier de Croquis</title>
+  <link rel="stylesheet" href="css/sketch-system.css">
+  <style>
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .color-chip {
+      padding: 1.25rem;
+      border: 2px solid var(--c-graphite);
+      border-radius: 6px 11px 5px 12px;
+      font-family: var(--font-title);
+    }
+    .component-section {
+      margin-bottom: 3.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 2px dashed var(--c-graphite-30);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body class="public-notebook">
+
+  <div style="max-width: 1200px; margin: 0 auto; padding: 3rem 1.5rem 6rem;">
+
+    <header style="margin-bottom: 3.5rem; text-align: center;">
+      <div class="annotation-orange" style="margin-bottom: 0.5rem;">
+        ★ Règle des 70% propre / 30% dessiné
+      </div>
+      <h1>Cahier de Croquis · Design System</h1>
+      <p style="font-size: 1.4rem; color: var(--c-graphite-60);">
+        Grammaire visuelle complète, tokens, filtres SVG et composants d'interface.
+      </p>
+      <div style="margin-top: 1rem; display: flex; gap: 1rem; justify-content: center;">
+        <a href="index.html" class="btn btn-outline btn-sm">← Revenir au Portail des Vues</a>
+        <a href="public/index.html" class="btn btn-primary btn-sm">Voir la page d'accueil →</a>
+      </div>
+    </header>
+
+    <!-- SECTION 1 : TOKENS & PALETTE -->
+    <section class="component-section">
+      <h2>1. Palette Chromatique & Matière</h2>
+      <p>Aucun dégradé, aucun effet glassmorphism ni violet. Coloriage aux hachures et aplats texturés.</p>
+      
+      <div class="palette-grid">
+        <div class="color-chip" style="background-color: #F6F1E4;">
+          <strong style="font-size: 1.4rem;">Papier (Fond)</strong><br>
+          <code>#F6F1E4</code>
+        </div>
+        <div class="color-chip" style="background-color: #FBF8EE;">
+          <strong style="font-size: 1.4rem;">Papier Clair (Cartes)</strong><br>
+          <code>#FBF8EE</code>
+        </div>
+        <div class="color-chip" style="background-color: #2A2A2E; color: #FFF;">
+          <strong style="font-size: 1.4rem;">Graphite (Traits, Texte)</strong><br>
+          <code>#2A2A2E</code>
+        </div>
+        <div class="color-chip" style="background-color: #1F3FD6; color: #FFF;">
+          <strong style="font-size: 1.4rem;">Bleu Stylo (Actions)</strong><br>
+          <code>#1F3FD6</code>
+        </div>
+        <div class="color-chip" style="background-color: #D4491A; color: #FFF;">
+          <strong style="font-size: 1.4rem;">Orange Crayon (Alertes &gt;=24px)</strong><br>
+          <code>#D4491A</code>
+        </div>
+        <div class="color-chip" style="background-color: #C9F26B;">
+          <strong style="font-size: 1.4rem;">Vert Surligneur (Actif)</strong><br>
+          <code>#C9F26B</code>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : TYPOGRAPHIE & ANNOTATIONS -->
+    <section class="component-section">
+      <h2>2. Typographie & Signes Manuscrit</h2>
+      <div class="grid-2">
+        <div class="sk card-tilt-1" style="padding: 2rem;">
+          <div class="scotch"></div>
+          <h3>Hiérarchie des Polices</h3>
+          <p style="font-family: var(--font-title); font-size: 2rem; font-weight: 700;">
+            Caveat 700 : Titres, Boutons, Navigation
+          </p>
+          <p style="font-family: var(--font-body); font-size: 1.3rem;">
+            Patrick Hand : Texte courant des interfaces, labels et cartes.
+          </p>
+          <p class="font-lesson" style="font-size: 1rem; color: #333;">
+            DM Sans (1.6) : Texte long de lecture des leçons pour un confort optimal sans fatigue visuelle.
+          </p>
+        </div>
+
+        <div class="sk card-tilt-2" style="padding: 2rem;">
+          <div class="scotch"></div>
+          <h3>Effets de Trait & Annotations</h3>
+          <p>
+            Texte avec <span class="hl">surlignage vert fluo</span> pour marquer l'attention.
+          </p>
+          <p>
+            Titre corrigé avec <span class="rature">une ancienne idée raturée</span> par-dessus.
+          </p>
+          <div class="annotation-orange" style="margin-top: 1rem;">
+            ✏ Flèche manuscrite d'annotation !
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3 : COMPOSANTS BOUTONS & STICKERS -->
+    <section class="component-section">
+      <h2>3. Boutons & Stickers de Statut</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin: 1.5rem 0;">
+        <button class="btn btn-primary">Bouton Primaire Bleu</button>
+        <button class="btn btn-secondary">Bouton Secondaire Vert</button>
+        <button class="btn btn-danger">Bouton Danger Orange</button>
+        <button class="btn btn-outline">Bouton Contour Croquis</button>
+        <button class="btn btn-primary btn-sm">Bouton Petit</button>
+      </div>
+
+      <h3 style="margin-top: 2rem;">Badges « Sticker »</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem;">
+        <span class="sticker sticker-valid">✓ Validée</span>
+        <span class="sticker sticker-pending">⏱ En attente</span>
+        <span class="sticker sticker-refused">✕ Refusée</span>
+        <span class="sticker sticker-completed">★ Terminée</span>
+        <span class="sticker sticker-draft">✎ Brouillon</span>
+        <span class="sticker sticker-published">● Publié</span>
+        <span class="sticker sticker-live">● En direct (Visio)</span>
+      </div>
+    </section>
+
+    <!-- SECTION 4 : FORMULAIRES & CHAMPS -->
+    <section class="component-section">
+      <h2>4. Formulaires & Saisie au Crayon</h2>
+      <div class="grid-2">
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch"></div>
+          <div class="field-group">
+            <label class="field-label" for="demo-input">Adresse email de l'étudiant</label>
+            <input type="email" id="demo-input" class="field-input" placeholder="ex: elève@cahier.fr" value="thomas.croquis@atelier.fr">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="demo-select">Niveau d'expérience</label>
+            <select id="demo-select" class="field-select">
+              <option>Débutant (mine 2H)</option>
+              <option selected>Intermédiaire (mine HB)</option>
+              <option>Avancé (mine 6B)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="demo-error">Champ avec erreur de validation</label>
+            <input type="text" id="demo-error" class="field-input" value="motdepassetropcourt" style="border-color: var(--c-orange);">
+            <div class="field-error">
+              ✕ Le mot de passe doit comporter au moins 8 caractères manuscrits
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top: 1.5rem;">
+            <label class="field-checkbox-label">
+              <input type="checkbox" class="sketch-checkbox" checked>
+              <span>Cocher avec le stylo bille bleu</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch"></div>
+          <h3>Barre de Progression Hachurée</h3>
+          <p style="margin-top: 1rem;">Avancement dans le module (65%) :</p>
+          <div class="sketch-progress" style="margin: 0.5rem 0 1.5rem;">
+            <div class="sketch-progress-bar" style="width: 65%;"></div>
+          </div>
+
+          <p>Cours terminé à 100% :</p>
+          <div class="sketch-progress" style="margin: 0.5rem 0 1.5rem;">
+            <div class="sketch-progress-bar success" style="width: 100%;"></div>
+          </div>
+
+          <h3 style="margin-top: 2rem;">Avatars Hachurés</h3>
+          <div style="display: flex; gap: 1rem; align-items: center; margin-top: 1rem;">
+            <div class="sketch-avatar">TP</div>
+            <div class="sketch-avatar" style="background-color: #DDE5F5;">LC</div>
+            <div class="sketch-avatar sketch-avatar-lg">CF</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 : MODALE & TOAST (POST-IT) -->
+    <section class="component-section">
+      <h2>5. Modale & Toast Interactifs</h2>
+      <p>Cliquez pour tester l'effet feuille volante et post-it avec scotch.</p>
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <button class="btn btn-primary" data-modal-target="modal-demo">Ouvrir la Modale Feuille</button>
+        <button class="btn btn-secondary" onclick="showSketchToast('Votre croquis a bien été enregistré dans le carnet !')">Afficher un Post-it (Toast)</button>
+      </div>
+
+      <!-- Modale cachée -->
+      <div id="modal-demo" class="sketch-modal-overlay">
+        <div class="sketch-modal-sheet">
+          <div class="scotch"></div>
+          <button class="modal-close" aria-label="Fermer la modale">×</button>
+          <h2>Inscription au cours « Carnet Urbain »</h2>
+          <p style="margin-top: 0.5rem;">
+            Confirmez votre demande d'inscription auprès du professeur Sophie Esquisse.
+          </p>
+          <div class="field-group" style="margin-top: 1rem;">
+            <label class="field-label">Votre motivation en quelques mots</label>
+            <textarea class="field-textarea" placeholder="Pourquoi souhaitez-vous suivre cet atelier ?"></textarea>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+            <button class="btn btn-outline" onclick="closeModal('modal-demo')">Annuler</button>
+            <button class="btn btn-primary" onclick="closeModal('modal-demo'); showSketchToast('Demande envoyée au professeur !');">Envoyer ma demande</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6 : TABLEAU & EMPTY STATE -->
+    <section class="component-section">
+      <h2>6. DataTable & État Vide (Empty State)</h2>
+      <div class="sk" style="padding: 1.5rem; margin-top: 1.5rem;">
+        <div class="scotch scotch-left"></div>
+        <div class="sketch-table-wrapper">
+          <table class="sketch-table">
+            <thead>
+              <tr>
+                <th>Élève</th>
+                <th>Cours</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Thomas Pastel</strong></td>
+                <td>L'Art du Trait & Hachures</td>
+                <td>10 nov. 2026</td>
+                <td><span class="sticker sticker-accepted">Acceptée</span></td>
+                <td><button class="btn btn-outline btn-sm">Détail</button></td>
+              </tr>
+              <tr>
+                <td><strong>Amélie Fusain</strong></td>
+                <td>Carnet Urbain en 5 Minutes</td>
+                <td>12 nov. 2026</td>
+                <td><span class="sticker sticker-pending">En attente</span></td>
+                <td>
+                  <button class="btn btn-primary btn-sm">Valider</button>
+                  <button class="btn btn-danger btn-sm">Refuser</button>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Julien Aquarelle</strong></td>
+                <td>Théorie de la Couleur</td>
+                <td>15 nov. 2026</td>
+                <td><span class="sticker sticker-refused">Refusée</span></td>
+                <td><button class="btn btn-outline btn-sm">Reconsidérer</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sketch-pagination">
+          <span>Page 1 sur 3</span>
+          <button class="sketch-page-btn active">1</button>
+          <button class="sketch-page-btn">2</button>
+          <button class="sketch-page-btn">3</button>
+        </div>
+      </div>
+
+      <div class="sk" style="margin-top: 2.5rem; padding: 2rem;">
+        <div class="scotch"></div>
+        <div class="empty-state">
+          <svg class="doodle" viewBox="0 0 100 100">
+            <!-- Crayon et page blanche -->
+            <path d="M 20 80 L 80 80" stroke="#2A2A2E" stroke-width="3" stroke-linecap="round" />
+            <path d="M 25 75 L 25 25 Q 25 20 30 20 L 70 20 Q 75 20 75 25 L 75 75" stroke="#2A2A2E" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 40 40 L 60 40 M 35 52 L 65 52 M 45 64 L 55 64" stroke="#2A2A2E" stroke-width="2" stroke-linecap="round" stroke-dasharray="3,3" />
+            <path d="M 68 15 L 82 29 L 75 36 L 61 22 Z" fill="#C9F26B" stroke="#2A2A2E" stroke-width="2" />
+          </svg>
+          <h3>La page est encore vierge !</h3>
+          <p>Aucun support n'a encore été déposé dans ce module. Prenez votre crayon et commencez le croquis.</p>
+          <button class="btn btn-primary" style="margin-top: 1rem;">+ Ajouter une première leçon</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="js/sketch-app.js"></script>
+</body>
+</html>

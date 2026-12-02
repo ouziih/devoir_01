@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes Cours Dispenses · Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Espace Prof</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>📊</span> <span>Tableau de bord</span></a></li>
+          <li><a href="cours-liste.html" class="sidebar-link active"><span>📖</span> <span>Mes cours & leçons</span></a></li>
+          <li><a href="cours-nouveau.html" class="sidebar-link"><span>✏️</span> <span>Nouveau cours</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Planning des visios</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🔴</span> <span>Salle hôte live</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Gestion de mes Formations</h2>
+        <a href="cours-nouveau.html" class="btn btn-primary btn-sm">+ Créer un nouveau cours</a>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Édition, modules et inscriptions directes</div>
+            <h1 style="font-size: 3.25rem;">Mes Cours Dispenses</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">Formations rattachées à votre compte</span>
+        </div>
+
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Titre du cours (table courses)</th>
+                  <th>Catégorie</th>
+                  <th>Niveau</th>
+                  <th>Modules / Leçons</th>
+                  <th>Statut</th>
+                  <th>Apprenants</th>
+                  <th style="text-align: right;">Gestion</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong style="font-size: 1.25rem;">React Concept Lab & Architecture Frontend</strong>
+                    <div style="font-size: 0.9rem; color: var(--c-graphite-60);">ID: crs-react-01 · 26 ateliers en JavaScript</div>
+                  </td>
+                  <td>Développement Web</td>
+                  <td><span class="sticker sticker-valid">Intermédiaire</span></td>
+                  <td>3 modules / 5 leçons</td>
+                  <td><span class="sticker sticker-published">● Publié</span></td>
+                  <td>26 inscrits</td>
+                  <td style="text-align: right;">
+                    <a href="cours-detail.html?id=crs-react-01" class="btn btn-primary btn-sm">Gérer le cours →</a>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <strong style="font-size: 1.25rem;">Algorithmique, Structures de Données & Complexité</strong>
+                    <div style="font-size: 0.9rem; color: var(--c-graphite-60);">ID: crs-algo-02 · Arbres, graphes et tri</div>
+                  </td>
+                  <td>Informatique</td>
+                  <td><span class="sticker" style="background:#E2D9F3;">Avancé</span></td>
+                  <td>2 modules / 4 leçons</td>
+                  <td><span class="sticker sticker-published">● Publié</span></td>
+                  <td>22 inscrits</td>
+                  <td style="text-align: right;">
+                    <a href="cours-detail.html?id=crs-algo-02" class="btn btn-primary btn-sm">Gérer le cours →</a>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td>
+                    <strong style="font-size: 1.25rem;">Architecture Backend, APIs REST & Modélisation SQL</strong>
+                    <div style="font-size: 0.9rem; color: var(--c-graphite-60);">ID: crs-api-04 · Schémas relationnels et sécurité</div>
+                  </td>
+                  <td>Génie Logiciel</td>
+                  <td><span class="sticker sticker-draft">✎ Brouillon</span></td>
+                  <td>1 module / 2 leçons</td>
+                  <td><span class="sticker sticker-draft">Non publié</span></td>
+                  <td>0 inscrit</td>
+                  <td style="text-align: right;">
+                    <a href="cours-detail.html?id=crs-api-04" class="btn btn-outline btn-sm">Modifier le cours →</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

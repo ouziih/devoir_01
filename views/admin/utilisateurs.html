@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Utilisateurs · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+  <link rel="stylesheet" href="../css/admin-users.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link active"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Gestion des Comptes</h2>
+        <button class="btn btn-outline btn-sm" id="users-refresh" type="button" disabled>
+          Actualiser l’annuaire
+        </button>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Droits d'accès et répertoires de membres</div>
+            <h1 style="font-size: 3.25rem;">Annuaire des Utilisateurs</h1>
+          </div>
+          <span class="admin-users-count" id="users-count" aria-live="polite">
+            Vérification de l’accès…
+          </span>
+        </div>
+
+        <!-- Filtres -->
+        <div class="sk" style="padding: 1.5rem; margin-bottom: 2rem;">
+          <div class="scotch"></div>
+          <div class="admin-users-filters">
+            <div class="field-group">
+              <label class="field-label" for="users-search">Rechercher</label>
+              <input
+                type="search"
+                class="field-input"
+                id="users-search"
+                placeholder="Nom ou adresse e-mail…"
+              >
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="users-role">Rôle</label>
+              <select class="field-select" id="users-role">
+              <option value="">Tous les rôles</option>
+              <option value="learner">Apprenant</option>
+              <option value="teacher">Enseignant</option>
+              <option value="admin">Administrateur</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="users-status">Statut</label>
+              <select class="field-select" id="users-status">
+              <option value="">Tous les statuts</option>
+              <option value="active">Actif</option>
+              <option value="pending">E-mail en attente</option>
+              <option value="suspended">Suspendu</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <p class="admin-users-feedback" id="users-feedback" role="status" aria-live="polite">
+          Vérification des droits d’accès…
+        </p>
+
+        <!-- Table des utilisateurs -->
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Utilisateur</th>
+                  <th>Adresse Email</th>
+                  <th>Rôle</th>
+                  <th>Statut</th>
+                  <th style="text-align: right;">Gestion & Rôle</th>
+                </tr>
+              </thead>
+              <tbody id="users-table-body" hidden></tbody>
+            </table>
+          </div>
+          <nav
+            class="admin-users-pagination"
+            id="users-pagination"
+            aria-label="Pagination des utilisateurs"
+            hidden
+          ></nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script type="module" src="../js/admin-users.js"></script>
+</body>
+</html>

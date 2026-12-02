@@ -1,0 +1,226 @@
+.sketch-filters {
+  height: 0;
+  overflow: hidden;
+  position: absolute;
+  width: 0;
+}
+
+.sk {
+  background: var(--c-card);
+  border-radius: var(--radius-sketch);
+  isolation: isolate;
+  position: relative;
+}
+
+.sk::before,
+.sk::after {
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+}
+
+.sk::before {
+  border: 2.5px solid var(--c-graphite);
+  border-radius: var(--radius-sketch);
+  filter: url(#rough);
+}
+
+.sk::after {
+  border: 1.5px solid var(--c-graphite-60);
+  border-radius: 9px 5px 12px 6px;
+  filter: url(#rough2);
+  inset: 3px -2px -3px 2px;
+  transform: rotate(-0.4deg);
+}
+
+.card-tilt-1 { transform: rotate(-1.2deg); }
+.card-tilt-2 { transform: rotate(1.1deg); }
+.card-tilt-3 { transform: rotate(-0.7deg); }
+.card-tilt-4 { transform: rotate(0.8deg); }
+
+.card-interactive {
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.22s ease;
+}
+
+.card-interactive:hover {
+  box-shadow: 2px 8px 16px rgba(42, 42, 46, 0.12);
+  transform: rotate(0deg) translateY(-5px);
+}
+
+.scotch {
+  background: rgba(245, 241, 215, 0.75);
+  border-left: 2px dashed rgba(190, 180, 140, 0.5);
+  border-right: 2px dashed rgba(190, 180, 140, 0.5);
+  box-shadow: 0 1px 3px rgba(42, 42, 46, 0.08);
+  height: 24px;
+  left: 50%;
+  pointer-events: none;
+  position: absolute;
+  top: -12px;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 90px;
+  z-index: 2;
+}
+
+.sticker {
+  align-items: center;
+  background: var(--c-card);
+  border: 1.8px solid var(--c-graphite);
+  border-radius: 14px 6px 15px 5px;
+  box-shadow: 1px 2px 0 rgba(42, 42, 46, 0.15);
+  color: var(--c-graphite);
+  display: inline-flex;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  gap: 0.35rem;
+  padding: 0.15rem 0.75rem;
+  transform: rotate(-1deg);
+  white-space: nowrap;
+}
+
+.sticker-valid,
+.sticker-accepted,
+.sticker-completed {
+  background: var(--c-green);
+  color: var(--c-graphite);
+  transform: rotate(1deg);
+}
+
+.sticker-pending,
+.sticker-draft {
+  background: #fff3c4;
+  color: var(--c-graphite);
+  transform: rotate(-1.5deg);
+}
+
+.sticker-refused {
+  background: #fdd8d0;
+  border-color: var(--c-orange);
+  color: var(--c-orange);
+  transform: rotate(1.5deg);
+}
+
+.sticker-live {
+  animation: pulse-live 1.8s infinite ease-in-out;
+  background: var(--c-orange);
+  border-color: var(--c-graphite);
+  color: #fff;
+  transform: rotate(-1deg);
+}
+
+.sticker-published {
+  background: #d2e3fc;
+  border-color: var(--c-blue);
+  color: var(--c-blue);
+}
+
+.sketch-nav-link {
+  align-items: center;
+  border-radius: var(--radius-sketch);
+  color: var(--c-graphite);
+  display: flex;
+  font-weight: 700;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  text-decoration: none;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.sketch-nav-link:hover {
+  background: var(--c-card);
+  transform: translateX(3px);
+}
+
+.sketch-nav-link--active {
+  background: var(--c-green);
+  border: 1.5px solid var(--c-graphite);
+  box-shadow: 2px 2px 0 var(--c-graphite);
+}
+
+@keyframes pulse-live {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.05) rotate(-1deg); }
+}
+
+.btn {
+  align-items: center;
+  border: 2px solid var(--c-graphite);
+  border-radius: 6px 12px 5px 11px;
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  gap: 0.5rem;
+  justify-content: center;
+  line-height: 1.1;
+  padding: 0.45rem 1.35rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  box-shadow: 2px 4px 0 var(--c-graphite);
+  opacity: 1;
+  transform: translateY(-2px) rotate(-0.5deg);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background: var(--c-blue);
+  color: var(--c-card);
+}
+
+.btn-primary:hover {
+  background: #162fb3;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: var(--c-green);
+  color: var(--c-graphite);
+}
+
+.btn-outline {
+  background: var(--c-card);
+  color: var(--c-graphite);
+}
+
+.btn-sm {
+  border-width: 1.5px;
+  font-size: 1.15rem;
+  padding: 0.25rem 0.85rem;
+}
+
+.btn-lg {
+  font-size: 1.6rem;
+  padding: 0.65rem 1.85rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interactive,
+  .sketch-nav-link,
+  .btn {
+    transition: none;
+  }
+
+  .card-interactive:hover,
+  .sketch-nav-link:hover,
+  .btn:hover {
+    transform: none;
+  }
+
+  .sticker-live {
+    animation: none;
+  }
+}
+.course-live-badge { display: inline-flex; align-items: center; width: fit-content; gap: .3rem; padding: .25rem .55rem; border: 1px solid #b92f20; border-radius: 999px; background: #fff0ed; color: #a32115; font: 800 .72rem/1.2 var(--font-lesson); letter-spacing: .04em; }

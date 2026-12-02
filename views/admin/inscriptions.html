@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervision des Inscriptions · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link active"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Registre des Inscriptions (table enrollments)</h2>
+        <button class="btn btn-primary btn-sm" data-modal-target="modal-admin-enroll">+ Inscrire un apprenant</button>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Clés étrangères (user_id & course_id)</div>
+            <h1 style="font-size: 3.25rem;">Supervision des Inscriptions</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">Toutes les liaisons actives</span>
+        </div>
+
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>ID Inscription (UUID)</th>
+                  <th>Apprenant (user_id)</th>
+                  <th>Cours (course_id)</th>
+                  <th>Date d'inscription (created_at)</th>
+                  <th style="text-align: right;">Action Admin</th>
+                </tr>
+              </thead>
+              <tbody id="admin-enrollments-table">
+                <tr id="row-enr-001">
+                  <td><code>enr-001</code></td>
+                  <td>
+                    <strong>Thomas Pastel</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">u-learner-01 · thomas.pastel@cahier.edu</div>
+                  </td>
+                  <td>
+                    <strong>React Concept Lab & Architecture</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-react-01</div>
+                  </td>
+                  <td>04 oct. 2026 à 12:00</td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-danger btn-sm" onclick="adminUnenroll('row-enr-001', 'Thomas Pastel')">Désinscrire</button>
+                  </td>
+                </tr>
+
+                <tr id="row-enr-002">
+                  <td><code>enr-002</code></td>
+                  <td>
+                    <strong>Thomas Pastel</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">u-learner-01 · thomas.pastel@cahier.edu</div>
+                  </td>
+                  <td>
+                    <strong>Algorithmique & Structures de Données</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-algo-02</div>
+                  </td>
+                  <td>15 oct. 2026 à 15:00</td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-danger btn-sm" onclick="adminUnenroll('row-enr-002', 'Thomas Pastel')">Désinscrire</button>
+                  </td>
+                </tr>
+
+                <tr id="row-enr-003">
+                  <td><code>enr-003</code></td>
+                  <td>
+                    <strong>Amélie Fusain</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">u-learner-02 · amelie.fusain@cahier.edu</div>
+                  </td>
+                  <td>
+                    <strong>React Concept Lab & Architecture</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-react-01</div>
+                  </td>
+                  <td>05 oct. 2026 à 09:00</td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-danger btn-sm" onclick="adminUnenroll('row-enr-003', 'Amélie Fusain')">Désinscrire</button>
+                  </td>
+                </tr>
+
+                <tr id="row-enr-004">
+                  <td><code>enr-004</code></td>
+                  <td>
+                    <strong>Julien Aquarelle</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">u-learner-03 · julien.aquarelle@cahier.edu</div>
+                  </td>
+                  <td>
+                    <strong>React Concept Lab & Architecture</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-react-01</div>
+                  </td>
+                  <td>18 oct. 2026 à 14:30</td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-danger btn-sm" onclick="adminUnenroll('row-enr-004', 'Julien Aquarelle')">Désinscrire</button>
+                  </td>
+                </tr>
+
+                <tr id="row-enr-005">
+                  <td><code>enr-005</code></td>
+                  <td>
+                    <strong>Amélie Fusain</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">u-learner-02 · amelie.fusain@cahier.edu</div>
+                  </td>
+                  <td>
+                    <strong>Design System, Typographie & UI</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-uiux-03</div>
+                  </td>
+                  <td>20 oct. 2026 à 11:00</td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-danger btn-sm" onclick="adminUnenroll('row-enr-005', 'Amélie Fusain')">Désinscrire</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modale Inscription Manuelle Admin -->
+  <div id="modal-admin-enroll" class="sketch-modal-overlay">
+    <div class="sketch-modal-sheet">
+      <div class="scotch"></div>
+      <button class="modal-close">×</button>
+      <h2>Inscrire un utilisateur à une formation</h2>
+      <p style="color: var(--c-graphite-60); margin: 0.5rem 0 1rem;">
+        Insertion directe d'une ligne dans la table <code>enrollments</code>.
+      </p>
+
+      <form onsubmit="handleAdminEnroll(event)">
+        <div class="field-group">
+          <label class="field-label">Apprenant (user_id)</label>
+          <select id="admin-user-select" class="field-select">
+            <option value="Thomas Pastel (u-learner-01)">Thomas Pastel — u-learner-01</option>
+            <option value="Camille Graphique (u-learner-04)">Camille Graphique — u-learner-04</option>
+            <option value="Julien Aquarelle (u-learner-03)">Julien Aquarelle — u-learner-03</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Cours cible (course_id)</label>
+          <select id="admin-course-select" class="field-select">
+            <option value="crs-uiux-03">Design System, Typographie & UI (crs-uiux-03)</option>
+            <option value="crs-algo-02">Algorithmique & Structures de Données (crs-algo-02)</option>
+            <option value="crs-react-01">React Concept Lab (crs-react-01)</option>
+          </select>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-admin-enroll')">Annuler</button>
+          <button type="submit" class="btn btn-primary">Valider l'inscription →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    function adminUnenroll(rowId, userName) {
+      if (confirm(`Désinscrire définitivement ${userName} de cette formation ?`)) {
+        document.getElementById(rowId).remove();
+        showSketchToast(`Liaison d'inscription supprimée pour ${userName}.`);
+      }
+    }
+
+    function handleAdminEnroll(e) {
+      e.preventDefault();
+      const user = document.getElementById("admin-user-select").value;
+      const courseId = document.getElementById("admin-course-select").value;
+      closeModal("modal-admin-enroll");
+      showSketchToast(`✓ Inscription créée dans enrollments pour ${user} !`);
+    }
+  </script>
+</body>
+</html>

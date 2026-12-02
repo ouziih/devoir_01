@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma Progression · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Mon Cahier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>🏠</span> <span>Tableau de bord</span></a></li>
+          <li><a href="catalogue.html" class="sidebar-link"><span>📚</span> <span>Catalogue des cours</span></a></li>
+          <li><a href="mes-cours.html" class="sidebar-link"><span>✏️</span> <span>Mes cours inscrits</span></a></li>
+          <li><a href="progression.html" class="sidebar-link active"><span>📈</span> <span>Ma progression</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🎥</span> <span>Salle de visio</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Bilan & Statistiques d'Apprentissage</h2>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <div class="sketch-avatar">TP</div>
+          <span style="font-family: var(--font-title); font-size: 1.3rem;">Thomas Pastel</span>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <div class="annotation-orange">✏ Suivi temps réel calculé depuis lesson_progress</div>
+        <h1 style="font-size: 3.25rem; margin-bottom: 2rem;">Carnet d'Évolution & Acquis</h1>
+
+        <!-- KPI Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+          
+          <div class="sk card-tilt-1" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Progression Moyenne</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-blue); line-height: 1;">
+              33%
+            </div>
+            <div style="margin-top: 0.75rem;">
+              <div class="sketch-progress">
+                <div class="sketch-progress-bar" style="width: 33%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sk card-tilt-2" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Leçons Validées (is_completed)</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-graphite); line-height: 1;">
+              3 / 9
+            </div>
+            <p style="font-size: 1rem; color: var(--c-graphite-60); margin-top: 0.5rem;">Sur vos 2 cours inscrits</p>
+          </div>
+
+          <div class="sk card-tilt-3" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Heures d'Étude</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-graphite); line-height: 1;">
+              14h 30m
+            </div>
+            <p style="font-size: 1rem; color: var(--c-graphite-60); margin-top: 0.5rem;">Pratique, code et cours</p>
+          </div>
+
+          <div class="sk card-tilt-4" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Ateliers Live Suivis</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-orange); line-height: 1;">
+              4 sessions
+            </div>
+            <p style="font-size: 1rem; color: var(--c-graphite-60); margin-top: 0.5rem;">Visios de questions/réponses</p>
+          </div>
+
+        </div>
+
+        <!-- Détail par cours & Historique des leçons validées -->
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem;">
+          
+          <!-- Détail par cours -->
+          <div class="sk" style="padding: 2rem;">
+            <div class="scotch scotch-left"></div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Progression par Cours</h2>
+
+            <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
+                  <strong style="font-size: 1.25rem;">React Concept Lab & Architecture Frontend</strong>
+                  <span style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; color: var(--c-blue);">60%</span>
+                </div>
+                <div class="sketch-progress" style="margin-bottom: 0.5rem;">
+                  <div class="sketch-progress-bar" style="width: 60%;"></div>
+                </div>
+                <div style="font-size: 0.95rem; color: var(--c-graphite-60);">3 leçons terminées sur 5</div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem;">
+                  <strong style="font-size: 1.25rem;">Algorithmique, Structures de Données & Complexité</strong>
+                  <span style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; color: var(--c-blue);">0%</span>
+                </div>
+                <div class="sketch-progress" style="margin-bottom: 0.5rem;">
+                  <div class="sketch-progress-bar" style="width: 0%;"></div>
+                </div>
+                <div style="font-size: 0.95rem; color: var(--c-graphite-60);">0 leçon terminée sur 4</div>
+              </div>
+            </div>
+
+            <!-- Liste des leçons validées récemment -->
+            <div style="margin-top: 2rem; border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1.25rem;">
+              <h3 style="font-size: 1.5rem; margin-bottom: 0.75rem;">Dernières validations (table lesson_progress) :</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-size: 1.05rem;">
+                <li style="display: flex; justify-content: space-between;">
+                  <span>✓ <strong>Props, typage et immutabilité</strong> (les-r3)</span>
+                  <span style="color: var(--c-graphite-60);">08 oct.</span>
+                </li>
+                <li style="display: flex; justify-content: space-between;">
+                  <span>✓ <strong>Découper l'interface en briques</strong> (les-r2)</span>
+                  <span style="color: var(--c-graphite-60);">06 oct.</span>
+                </li>
+                <li style="display: flex; justify-content: space-between;">
+                  <span>✓ <strong>Composants fonctionnels et JSX</strong> (les-r1)</span>
+                  <span style="color: var(--c-graphite-60);">05 oct.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Stickers / Badges de réussite -->
+          <div class="sk card-tilt-2" style="padding: 2rem;">
+            <div class="scotch"></div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Stickers & Certifications</h2>
+            <p style="color: var(--c-graphite-60); margin-bottom: 1.5rem;">
+              Vos badges d'apprentissage collés au carnet :
+            </p>
+
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 8px;">
+                <span class="sticker sticker-valid" style="font-size: 1.4rem;">★ Hello React</span>
+                <div>
+                  <div style="font-weight: 700;">Premier composant créé</div>
+                  <div style="font-size: 0.9rem; color: var(--c-graphite-60);">Validé le 05 oct. 2026</div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 8px;">
+                <span class="sticker sticker-completed" style="font-size: 1.4rem;">💻 Assiduité Live</span>
+                <div>
+                  <div style="font-weight: 700;">Revue de code en direct</div>
+                  <div style="font-size: 0.9rem; color: var(--c-graphite-60);">Validé le 20 nov. 2026</div>
+                </div>
+              </div>
+
+              <div style="display: flex; align-items: center; gap: 1rem; padding: 0.75rem; background: var(--c-paper); border: 1.5px dashed var(--c-graphite-60); border-radius: 8px; opacity: 0.6;">
+                <span class="sticker sticker-draft" style="font-size: 1.4rem;">🔒 Maître des Hooks</span>
+                <div>
+                  <div style="font-weight: 700;">Compléter le module 3</div>
+                  <div style="font-size: 0.9rem; color: var(--c-graphite-60);">2 leçons restantes</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

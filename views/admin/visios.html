@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervision des Visios · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link active"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Contrôle des Salles Virtuelles</h2>
+        <span class="sticker sticker-live">Serveurs WebRTC Actifs</span>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Supervision technique des flux vidéo</div>
+            <h1 style="font-size: 3.25rem;">Toutes les Sessions de Visio</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">1 session en direct</span>
+        </div>
+
+        <!-- Alerte Visio en cours -->
+        <div class="sk card-tilt-1" style="padding: 2rem; background: #FAF5E8; border-left: 6px solid var(--c-orange); margin-bottom: 2.5rem;">
+          <div class="scotch"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <span class="sticker sticker-live">● EN DIRECT</span>
+              <h2 style="font-size: 2rem; margin: 0.5rem 0 0.25rem;">
+                Atelier Live : Correction collective de carnets de croquis
+              </h2>
+              <p style="color: var(--c-graphite-60); margin: 0;">
+                Hôte : Prof. Léonard Crayon · 18 apprenants connectés · Latence : 42 ms (Stable)
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.75rem;">
+              <a href="../teacher/visio.html" class="btn btn-primary btn-sm">Rejoindre en Superviseur →</a>
+              <button class="btn btn-danger btn-sm" onclick="showSketchToast('Session coupée par la modération.');">Interrompre la salle</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historique de toutes les visios -->
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Registre des Séances</h2>
+
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Titre</th>
+                  <th>Cours</th>
+                  <th>Hôte Enseignant</th>
+                  <th>Date & Heure</th>
+                  <th>Statut</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Correction collective carnets</strong></td>
+                  <td>L'Art du Trait & Hachures</td>
+                  <td>Prof. Léonard Crayon</td>
+                  <td>25 nov. · 14h30</td>
+                  <td><span class="sticker sticker-live">En direct</span></td>
+                  <td style="text-align: right;">
+                    <a href="../teacher/visio.html" class="btn btn-outline btn-sm">Inspecter</a>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Masterclass Perspective Rapide</strong></td>
+                  <td>Carnet Urbain 5 Min</td>
+                  <td>Sophie Esquisse</td>
+                  <td>27 nov. · 18h00</td>
+                  <td><span class="sticker sticker-draft">Planifiée</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="showSketchToast('Lien copié');">Copier URL</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Q&A : Démystifier le dessin</strong></td>
+                  <td>L'Art du Trait & Hachures</td>
+                  <td>Prof. Léonard Crayon</td>
+                  <td>20 nov. · 10h00</td>
+                  <td><span class="sticker sticker-completed">Terminée</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm">Replay</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Page Introuvable · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body class="public-notebook">
+
+  <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+    <header style="padding: 1.5rem 2.5rem;">
+      <a href="index.html" style="font-family: var(--font-title); font-size: 2rem; font-weight: 700; color: var(--c-graphite); text-decoration: none;">
+        ← Cahier de Croquis
+      </a>
+    </header>
+
+    <main style="max-width: 600px; width: 100%; margin: 2rem auto; padding: 0 1.5rem; text-align: center;">
+      <div class="sk card-tilt-2" style="padding: 3.5rem 2.5rem; position: relative;">
+        <div class="scotch"></div>
+
+        <!-- Doodle Page Déchirée & Crayon Cassé -->
+        <svg class="doodle" viewBox="0 0 100 100" style="width: 140px; height: 140px; margin: 0 auto 1.5rem;">
+          <!-- Feuille déchirée -->
+          <path d="M 25 20 L 75 20 L 75 55 L 68 50 L 60 58 L 52 50 L 44 58 L 36 50 L 25 58 Z" fill="#FBF8EE" stroke="var(--c-graphite)" stroke-width="2.5" />
+          <!-- Crayon cassé morceau 1 -->
+          <rect x="20" y="70" width="30" height="10" transform="rotate(-25 35 75)" fill="#C9F26B" stroke="var(--c-graphite)" stroke-width="2" />
+          <polygon points="12,80 18,74 15,83" fill="#2A2A2E" />
+          <!-- Crayon cassé morceau 2 -->
+          <rect x="55" y="72" width="28" height="10" transform="rotate(35 69 77)" fill="#C9F26B" stroke="var(--c-graphite)" stroke-width="2" />
+          <!-- Éclats de mine -->
+          <circle cx="50" cy="72" r="2" fill="var(--c-orange)" />
+          <circle cx="53" cy="78" r="1.5" fill="var(--c-orange)" />
+        </svg>
+
+        <div class="annotation-orange" style="margin-bottom: 0.5rem; justify-content: center;">
+          ✏ Feuillet manquant ou raturé
+        </div>
+        <h1 style="font-size: 3.5rem; margin-bottom: 0.75rem;">Erreur 404</h1>
+        <p style="font-size: 1.35rem; color: var(--c-graphite); margin-bottom: 2rem;">
+          La page que vous tentez d'ouvrir semble avoir été gommée, déplacée ou n'a jamais été dessinée.
+        </p>
+
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="index.html" class="btn btn-primary">Revenir à la première page</a>
+          <a href="../learner/catalogue.html" class="btn btn-secondary">Explorer le catalogue</a>
+        </div>
+      </div>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">
+      Cahier de Croquis · Page introuvable
+    </footer>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

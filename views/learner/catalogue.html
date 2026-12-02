@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des Cours · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Mon Cahier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>🏠</span> <span>Tableau de bord</span></a></li>
+          <li><a href="catalogue.html" class="sidebar-link active"><span>📚</span> <span>Catalogue des cours</span></a></li>
+          <li><a href="mes-cours.html" class="sidebar-link"><span>✏️</span> <span>Mes cours inscrits</span></a></li>
+          <li><a href="progression.html" class="sidebar-link"><span>📈</span> <span>Ma progression</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🎥</span> <span>Salle de visio</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="../public/index.html" class="btn btn-outline btn-sm" style="width: 100%; text-align: center;">← Site public</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Feuilleter les Formations</h2>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+          <div class="sketch-avatar">TP</div>
+          <span style="font-family: var(--font-title); font-size: 1.3rem;">Thomas Pastel</span>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Recherche et Filtres -->
+        <div class="sk" style="padding: 1.75rem 2rem; margin-bottom: 2.5rem;">
+          <div class="scotch"></div>
+          <div style="display: grid; grid-template-columns: 2fr 1.2fr 1fr; gap: 1.5rem; align-items: flex-end;">
+            <div class="field-group" style="margin: 0;">
+              <label class="field-label" for="search-input">Rechercher un cours, une techno ou un sujet</label>
+              <input type="text" id="search-input" class="field-input" placeholder="ex: React, Algorithmes, SQL, Design..." value="">
+            </div>
+
+            <div class="field-group" style="margin: 0;">
+              <label class="field-label" for="cat-select">Domaine</label>
+              <select id="cat-select" class="field-select">
+                <option value="">Tous les domaines</option>
+                <option>Développement Web & Frontend</option>
+                <option>Informatique Fondamentale</option>
+                <option>Design & UX</option>
+                <option>Génie Logiciel & Backend</option>
+              </select>
+            </div>
+
+            <div class="field-group" style="margin: 0;">
+              <label class="field-label" for="level-select">Niveau</label>
+              <select id="level-select" class="field-select">
+                <option value="">Tous niveaux</option>
+                <option>Débutant</option>
+                <option>Intermédiaire</option>
+                <option>Avancé</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Titre et Nombre de Résultats -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
+          <div>
+            <div class="annotation-orange">✏ Inscription immédiate en 1 clic</div>
+            <h1 style="font-size: 2.6rem;">Catalogue des Formations</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.3rem; color: var(--c-graphite-60);">Accès direct aux modules</span>
+        </div>
+
+        <!-- Grille des Cours -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 2rem;">
+          
+          <!-- Cours 1 (Déjà inscrit) -->
+          <div class="sk card-tilt-1 card-interactive" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="scotch"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="sticker sticker-valid">Intermédiaire</span>
+                <span class="sticker sticker-accepted">Inscrit ✓</span>
+              </div>
+              <h3 style="font-size: 1.95rem; margin-bottom: 0.5rem;">React Concept Lab & Architecture Frontend</h3>
+              <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+                26 ateliers en JavaScript moderne et composants réutilisables. Composition, gestion d'état, effets, hooks personnalisés.
+              </p>
+              <div style="font-size: 1.05rem; color: var(--c-graphite); margin-bottom: 1rem;">
+                📖 3 modules · 5 leçons · Par Dr. Aly Tall Niang
+              </div>
+            </div>
+
+            <div style="border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <span class="sticker sticker-live">Visio active</span>
+              <a href="cours-detail.html?id=crs-react-01" class="btn btn-outline btn-sm">Accéder au cours →</a>
+            </div>
+          </div>
+
+          <!-- Cours 2 (Déjà inscrit) -->
+          <div class="sk card-tilt-2 card-interactive" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div class="scotch"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="sticker" style="background:#E2D9F3;">Avancé</span>
+                <span class="sticker sticker-accepted">Inscrit ✓</span>
+              </div>
+              <h3 style="font-size: 1.95rem; margin-bottom: 0.5rem;">Algorithmique, Structures de Données & Complexité</h3>
+              <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+                Arbres, graphes, tables de hachage et programmation dynamique. Maîtrisez la réflexion algorithmique et optimisez vos applications.
+              </p>
+              <div style="font-size: 1.05rem; color: var(--c-graphite); margin-bottom: 1rem;">
+                📖 2 modules · 4 leçons · Par Dr. Aly Tall Niang
+              </div>
+            </div>
+
+            <div style="border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: var(--font-title); font-size: 1.2rem;">Enseignant : Dr. Aly</span>
+              <a href="cours-detail.html?id=crs-algo-02" class="btn btn-outline btn-sm">Accéder au cours →</a>
+            </div>
+          </div>
+
+          <!-- Cours 3 (Non inscrit -> Inscription directe) -->
+          <div class="sk card-tilt-3 card-interactive" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between;" id="card-course-uiux">
+            <div class="scotch"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="sticker sticker-completed">Tous niveaux</span>
+                <span class="sticker sticker-draft" id="status-badge-uiux">Non inscrit</span>
+              </div>
+              <h3 style="font-size: 1.95rem; margin-bottom: 0.5rem;">Design System, Typographie & UI « Cahier de Croquis »</h3>
+              <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+                Construire un univers visuel marquant : théorie des couleurs, contrastes, règles ergonomiques et mise en page responsive pour le web moderne.
+              </p>
+              <div style="font-size: 1.05rem; color: var(--c-graphite); margin-bottom: 1rem;">
+                📖 4 modules · 8 leçons · Par Sophie Esquisse
+              </div>
+            </div>
+
+            <div style="border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <a href="cours-detail.html?id=crs-uiux-03" class="btn btn-outline btn-sm">Détail</a>
+              <button class="btn btn-primary btn-sm" id="btn-enroll-uiux" onclick="quickEnroll('card-course-uiux', 'status-badge-uiux', 'btn-enroll-uiux')">
+                S'inscrire immédiatement →
+              </button>
+            </div>
+          </div>
+
+          <!-- Cours 4 (Brouillon enseignant) -->
+          <div class="sk card-tilt-4 card-interactive" style="padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; opacity: 0.7;">
+            <div class="scotch"></div>
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.85rem;">
+                <span class="sticker" style="background:#E2D9F3;">Avancé</span>
+                <span class="sticker sticker-draft">Brouillon</span>
+              </div>
+              <h3 style="font-size: 1.95rem; margin-bottom: 0.5rem;">Architecture Backend, APIs REST & Modélisation SQL</h3>
+              <p style="color: var(--c-graphite-60); margin-bottom: 1.25rem;">
+                Conception de schémas relationnels avec clés étrangères, gestion des migrations, requêtes optimisées et sécurité par jetons.
+              </p>
+            </div>
+
+            <div style="border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-family: var(--font-title); font-size: 1.2rem;">En rédaction</span>
+              <button class="btn btn-outline btn-sm" disabled>Bientôt disponible</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    function quickEnroll(cardId, badgeId, btnId) {
+      document.getElementById(badgeId).className = 'sticker sticker-accepted';
+      document.getElementById(badgeId).textContent = 'Inscrit ✓';
+      const btn = document.getElementById(btnId);
+      btn.className = 'btn btn-secondary btn-sm';
+      btn.textContent = 'Accéder aux leçons →';
+      btn.onclick = () => window.location.href = 'cours-detail.html?id=crs-uiux-03';
+      showSketchToast('✓ Inscription réussie ! Vous êtes immédiatement inscrit au cours.');
+    }
+  </script>
+</body>
+</html>

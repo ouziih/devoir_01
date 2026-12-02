@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres de la Plateforme · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link active"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Configuration Générale</h2>
+        <span class="sticker sticker-valid">Version 1.0 (2026)</span>
+      </header>
+
+      <div class="content-container">
+        <div style="max-width: 860px;">
+          <div class="annotation-orange">✏ Réglages système & charte</div>
+          <h1 style="font-size: 3.25rem; margin-bottom: 2rem;">Paramètres de l'Atelier</h1>
+
+          <form onsubmit="event.preventDefault(); showSketchToast('Paramètres mis à jour au stylo bille !');">
+            <!-- Section Identité -->
+            <div class="sk card-tilt-1" style="padding: 2.25rem; margin-bottom: 2rem;">
+              <div class="scotch"></div>
+              <h2 style="font-size: 2rem; margin-bottom: 1.25rem;">Identité de la Plateforme</h2>
+
+              <div class="field-group">
+                <label class="field-label" for="param-name">Nom de l'atelier web</label>
+                <input type="text" id="param-name" class="field-input" value="Cahier de Croquis">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="param-baseline">Slogan éditorial</label>
+                <input type="text" id="param-baseline" class="field-input" value="L'apprentissage du dessin qui prend vie sous votre mine.">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="param-mode">Mode d'inscription des nouveaux élèves</label>
+                <select id="param-mode" class="field-select">
+                  <option selected>Ouverte avec confirmation par email</option>
+                  <option>Sur invitation manuelle uniquement</option>
+                  <option>Fermée temporairement</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Section Vidéo & Technique -->
+            <div class="sk card-tilt-2" style="padding: 2.25rem; margin-bottom: 2rem;">
+              <div class="scotch"></div>
+              <h2 style="font-size: 2rem; margin-bottom: 1.25rem;">Paramètres des Visios</h2>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                <div class="field-group">
+                  <label class="field-label" for="param-max-users">Capacité max par salon live</label>
+                  <input type="number" id="param-max-users" class="field-input" value="50">
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="param-record">Enregistrement automatique</label>
+                  <select id="param-record" class="field-select">
+                    <option selected>Oui (archivage des cours)</option>
+                    <option>Non (éphémère)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top: 1rem;">
+                <label class="field-checkbox-label">
+                  <input type="checkbox" class="sketch-checkbox" checked>
+                  <span>Activer le grain de papier SVG feTurbulence (opacité .5)</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+              <button type="submit" class="btn btn-primary btn-lg">Enregistrer la configuration</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

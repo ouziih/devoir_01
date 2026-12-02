@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salle Hôte Visio · Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+  <style>
+    .video-viewport {
+      position: relative;
+      background: #18181B;
+      border: 3px solid var(--c-graphite);
+      border-radius: 8px 12px 7px 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .participant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 0.75rem;
+      padding: 0.75rem;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.15);
+    }
+    .participant-tile {
+      background: #27272A;
+      border: 1.5px solid var(--c-graphite);
+      border-radius: 6px;
+      padding: 0.5rem;
+      text-align: center;
+      color: #FFF;
+      font-size: 0.85rem;
+      position: relative;
+    }
+    .main-stream {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      position: relative;
+    }
+  </style>
+</head>
+<body style="height: 100vh; overflow: hidden; display: flex; flex-direction: column;">
+
+  <!-- Barre supérieure Hôte -->
+  <header style="padding: 0.75rem 2rem; background: var(--c-paper); border-bottom: 2px dashed var(--c-graphite-30); display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="visios.html" class="btn btn-outline btn-sm">← Sortir</a>
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span class="sticker sticker-live">● SALLE HÔTE ACTIVE</span>
+          <h1 style="font-size: 1.6rem; margin: 0;">Atelier Live : Revue de code & Composants React</h1>
+        </div>
+        <div style="font-size: 0.95rem; color: var(--c-graphite-60);">
+          Vous animez cette session en tant qu'Enseignant (Dr. Aly Tall Niang)
+        </div>
+      </div>
+    </div>
+
+    <!-- Contrôles Hôte Spécifiques -->
+    <div style="display: flex; align-items: center; gap: 0.85rem;">
+      <span class="sticker sticker-valid">18 apprenants en écoute</span>
+      <button class="btn btn-secondary btn-sm" onclick="showSketchToast('Tous les micros élèves ont été coupés.');">
+        🔇 Couper tous les micros
+      </button>
+      <button class="btn btn-danger btn-sm" onclick="if(confirm('Terminer définitivement la session pour tous les apprenants ?')) { window.location.href='visios.html'; }">
+        ⏹ Terminer la visio
+      </button>
+    </div>
+  </header>
+
+  <!-- Espace Visio Hôte -->
+  <div style="flex: 1; padding: 1.25rem 2rem; overflow: hidden;">
+    <div class="video-room-container">
+      
+      <!-- Scène Vidéo -->
+      <div class="video-stage">
+        <div class="video-viewport">
+          <!-- Vignettes élèves -->
+          <div class="participant-grid">
+            <div class="participant-tile" style="border: 2px solid var(--c-green);">
+              <div class="sketch-avatar" style="margin: 0 auto 0.25rem; width: 34px; height: 34px; font-size: 1rem;">AN</div>
+              <div>Vous (Dr. Aly - Écran partagé)</div>
+            </div>
+            <div class="participant-tile">
+              <div class="sketch-avatar" style="margin: 0 auto 0.25rem; width: 34px; height: 34px; font-size: 1rem;">TP</div>
+              <div>Thomas Pastel</div>
+            </div>
+            <div class="participant-tile">
+              <div class="sketch-avatar" style="margin: 0 auto 0.25rem; width: 34px; height: 34px; font-size: 1rem;">AF</div>
+              <div>Amélie Fusain</div>
+            </div>
+            <div class="participant-tile">
+              <div class="sketch-avatar" style="margin: 0 auto 0.25rem; width: 34px; height: 34px; font-size: 1rem;">JA</div>
+              <div>Julien Aquarelle</div>
+            </div>
+          </div>
+
+          <!-- Écran de Diffusion de l'Enseignant -->
+          <div class="main-stream">
+            <div class="hatch-blue" style="position: absolute; inset: 0; opacity: 0.15;"></div>
+
+            <!-- Schéma de composant React croqué en temps réel -->
+            <svg viewBox="0 0 120 120" style="width: 170px; height: 170px; stroke: #FFF; fill: none; stroke-width: 2.2; filter: url(#rough);">
+              <rect x="20" y="20" width="80" height="30" rx="4" stroke="var(--c-green)" />
+              <line x1="60" y1="50" x2="40" y2="75" stroke="#FFF" />
+              <line x1="60" y1="50" x2="80" y2="75" stroke="#FFF" />
+              <rect x="25" y="75" width="30" height="25" rx="4" stroke="var(--c-blue)" />
+              <rect x="65" y="75" width="30" height="25" rx="4" stroke="var(--c-orange)" />
+            </svg>
+
+            <div style="font-family: var(--font-title); font-size: 2.2rem; color: #FFF; margin-top: 1rem; position: relative; z-index: 2;">
+              Diffusion en cours : Éditeur de Code & Arbre de Composants
+            </div>
+            <div style="font-size: 1.05rem; color: var(--c-green); position: relative; z-index: 2;">
+              ● Enregistrement du cours actif (24:18)
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrôles Hôte -->
+        <div class="video-controls">
+          <button id="host-mic" class="btn btn-outline" onclick="toggleBtn('host-mic', 'Micro')">
+            🎤 Micro : Ouvert
+          </button>
+          <button id="host-cam" class="btn btn-outline" onclick="toggleBtn('host-cam', 'Webcam')">
+            📹 Webcam : Active
+          </button>
+          <button id="host-screen" class="btn btn-secondary" onclick="showSketchToast('Partage d\'écran synchronisé avec les apprenants !');">
+            🖥 Partager mon écran
+          </button>
+          <button class="btn btn-outline" onclick="showSketchToast('Capture d\'écran envoyée dans les notes des élèves.');">
+            📸 Annoter un schéma live
+          </button>
+          <button class="btn btn-danger" onclick="if(confirm('Terminer la séance pour tous ?')) { window.location.href='visios.html'; }">
+            ⏹ Terminer la séance
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat & Modération Latérale -->
+      <aside class="video-sidechat">
+        <div style="padding: 0.85rem 1.25rem; background: #EAE3CF; border-bottom: 2px solid var(--c-graphite); display: flex; justify-content: space-between; align-items: center;">
+          <strong style="font-family: var(--font-title); font-size: 1.45rem;">Discussion & Questions</strong>
+          <span class="sticker sticker-valid">Hôte</span>
+        </div>
+
+        <div class="video-chat-messages" id="host-chat-messages">
+          <div class="chat-bubble mine">
+            <strong>Vous (Dr. Aly Tall Niang)</strong>
+            <div>Bienvenue à tous ! Ouvrez votre projet test `devoir_01`. Nous passons en revue l'architecture des routes.</div>
+          </div>
+
+          <div class="chat-bubble">
+            <strong>Amélie Fusain</strong>
+            <div>Bonjour professeur, est-ce que le Router gère bien les paramètres dynamiques `:slug` ?</div>
+          </div>
+
+          <div class="chat-bubble">
+            <strong>Thomas Pastel</strong>
+            <div>Oui, et pour `useMemo`, comment isole-t-on le calcul lourd ?</div>
+          </div>
+
+          <div class="chat-bubble mine">
+            <strong>Vous (Dr. Aly Tall Niang)</strong>
+            <div>Excellente question Thomas, regardez mon partage : on passe la fonction de calcul et la clé de dépendance.</div>
+          </div>
+        </div>
+
+        <form style="padding: 0.85rem; border-top: 2px solid var(--c-graphite); background: var(--c-card); display: flex; gap: 0.5rem;" onsubmit="sendHostMessage(event)">
+          <input type="text" id="host-chat-input" class="field-input" placeholder="Répondre aux apprenants..." style="padding: 0.45rem 0.65rem; font-size: 1rem;" required>
+          <button type="submit" class="btn btn-primary btn-sm">Publier</button>
+        </form>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    function toggleBtn(id, name) {
+      const b = document.getElementById(id);
+      if (b.classList.contains("btn-danger")) {
+        b.classList.remove("btn-danger");
+        b.classList.add("btn-outline");
+        b.textContent = `${name} : Actif`;
+        showSketchToast(`${name} activé.`);
+      } else {
+        b.classList.remove("btn-outline");
+        b.classList.add("btn-danger");
+        b.textContent = `${name} : Coupé`;
+        showSketchToast(`${name} coupé.`);
+      }
+    }
+
+    function sendHostMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("host-chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const container = document.getElementById("host-chat-messages");
+      const bubble = document.createElement("div");
+      bubble.className = "chat-bubble mine";
+      bubble.innerHTML = `<strong>Vous (Dr. Aly)</strong><div>${text}</div>`;
+      container.appendChild(bubble);
+      input.value = "";
+      container.scrollTop = container.scrollHeight;
+    }
+  </script>
+</body>
+</html>

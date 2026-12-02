@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="oak" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7c39f"/>
+      <stop offset=".48" stop-color="#c5ad86"/>
+      <stop offset="1" stop-color="#d4c09c"/>
+    </linearGradient>
+    <linearGradient id="board-a" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#cbb28c"/>
+      <stop offset=".5" stop-color="#ddc9a6"/>
+      <stop offset="1" stop-color="#cdb48d"/>
+    </linearGradient>
+    <linearGradient id="board-b" x1="0" y1="0" x2="1" y2=".3">
+      <stop stop-color="#c2a982"/>
+      <stop offset=".52" stop-color="#d5bf99"/>
+      <stop offset="1" stop-color="#c3a982"/>
+    </linearGradient>
+    <linearGradient id="board-c" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#d4c09c"/>
+      <stop offset=".48" stop-color="#c4aa80"/>
+      <stop offset="1" stop-color="#d2bd98"/>
+    </linearGradient>
+    <filter id="wood-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012 .12" numOctaves="2" seed="17" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .17"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#oak)"/>
+  <rect width="400" height="1000" fill="url(#board-a)"/>
+  <rect x="400" width="400" height="1000" fill="url(#board-b)"/>
+  <rect x="800" width="400" height="1000" fill="url(#board-c)"/>
+  <rect x="1200" width="400" height="1000" fill="url(#board-a)"/>
+
+  <g fill="none" stroke="#725a3c" stroke-linecap="round">
+    <path d="M399 0v1000M799 0v1000M1199 0v1000" stroke-opacity=".22" stroke-width="2"/>
+    <path d="M402 0v1000M802 0v1000M1202 0v1000" stroke="#fff5df" stroke-opacity=".32" stroke-width="2"/>
+    <path d="M0 312h400M800 684h400M1200 438h400" stroke-opacity=".15" stroke-width="2"/>
+    <path d="M0 315h400M800 687h400M1200 441h400" stroke="#fff4dd" stroke-opacity=".24" stroke-width="2"/>
+  </g>
+
+  <g fill="none" stroke="#806849" stroke-linecap="round" stroke-opacity=".19">
+    <path d="M32-30c-18 126 26 180 9 302S50 474 31 612s19 224 2 428" stroke-width="2"/>
+    <path d="M94-10c15 112-18 193-2 302s-13 185 4 295-15 216 0 414" stroke-width="1.5"/>
+    <path d="M166-20c-11 138 19 186 5 317s13 180-4 309 11 208-4 419" stroke-width="2"/>
+    <path d="M226-30c17 126-17 203 0 320s-11 194 6 305-15 222 1 415" stroke-width="1.4"/>
+    <path d="M286-10c-14 123 23 189 7 314s11 190-5 311 15 218 0 410" stroke-width="2"/>
+    <path d="M456-20c14 128-17 197-1 312s-13 201 3 321-13 217 2 405" stroke-width="1.7"/>
+    <path d="M524-10c-12 121 18 189 2 306s14 199-2 319 12 218-4 405" stroke-width="2"/>
+    <path d="M594-30c17 131-18 205 0 322s-10 185 6 309-15 211 0 424" stroke-width="1.4"/>
+    <path d="M664-10c-12 120 18 193 4 309s12 197-4 315 13 219-2 410" stroke-width="2"/>
+    <path d="M726-20c16 125-14 192 2 312s-14 190 1 311-12 220 4 410" stroke-width="1.5"/>
+    <path d="M852-10c-14 130 21 198 4 319s12 180-3 300 15 220-1 414" stroke-width="2"/>
+    <path d="M922-30c15 129-19 201-1 318s-10 190 7 314-14 210 2 407" stroke-width="1.5"/>
+    <path d="M990-10c-11 122 19 195 3 306s13 200-3 317 12 220-2 407" stroke-width="2"/>
+    <path d="M1060-30c17 134-17 198 1 323s-13 184 4 306-14 223 1 414" stroke-width="1.4"/>
+    <path d="M1128-10c-13 125 20 192 3 309s13 199-4 318 14 216-1 410" stroke-width="2"/>
+    <path d="M1250-30c14 131-18 203-1 322s-11 188 5 307-12 222 2 412" stroke-width="1.5"/>
+    <path d="M1320-10c-13 121 18 193 2 311s13 195-3 312 11 221-2 409" stroke-width="2"/>
+    <path d="M1390-30c16 127-17 202 0 319s-10 193 6 311-15 214 0 419" stroke-width="1.4"/>
+    <path d="M1460-10c-12 129 19 195 3 313s13 193-3 313 13 218-2 409" stroke-width="2"/>
+    <path d="M1530-30c15 130-16 200 1 319s-12 189 5 310-13 218 1 417" stroke-width="1.5"/>
+  </g>
+
+  <g fill="none" stroke="#806849" stroke-linecap="round" stroke-opacity=".2">
+    <g transform="rotate(-8 260 184)">
+      <ellipse cx="260" cy="184" rx="43" ry="17" stroke-width="2"/>
+      <ellipse cx="260" cy="184" rx="28" ry="9" stroke-width="1.5"/>
+      <path d="M217 184c19-20 61-21 86-2" stroke-width="1.5"/>
+    </g>
+    <g transform="rotate(6 665 778)">
+      <ellipse cx="665" cy="778" rx="37" ry="14" stroke-width="2"/>
+      <ellipse cx="665" cy="778" rx="22" ry="7" stroke-width="1.5"/>
+    </g>
+    <g transform="rotate(-5 1012 256)">
+      <ellipse cx="1012" cy="256" rx="42" ry="16" stroke-width="2"/>
+      <ellipse cx="1012" cy="256" rx="25" ry="8" stroke-width="1.5"/>
+    </g>
+    <g transform="rotate(9 1430 730)">
+      <ellipse cx="1430" cy="730" rx="39" ry="15" stroke-width="2"/>
+      <ellipse cx="1430" cy="730" rx="23" ry="8" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <g transform="translate(1400 840) rotate(8)">
+    <ellipse cx="0" cy="11" rx="69" ry="58" fill="#59452d" opacity=".18"/>
+    <path d="M39-18c53-20 62 47 7 42" fill="none" stroke="#887359" stroke-linecap="round" stroke-width="16"/>
+    <path d="M41-17c45-15 51 35 9 34" fill="none" stroke="#e8dcc6" stroke-linecap="round" stroke-width="8"/>
+    <ellipse rx="65" ry="54" fill="#e8dcc6" stroke="#827057" stroke-width="3"/>
+    <ellipse rx="53" ry="43" fill="#f2e8d4" stroke="#b09b78" stroke-width="2"/>
+    <circle r="35" fill="#806044" stroke="#776148" stroke-width="2"/>
+    <ellipse cx="-8" cy="-8" rx="18" ry="9" fill="#b68e64" opacity=".42"/>
+    <path d="M-22 8c9-7 20-7 31 0" fill="none" stroke="#d1ad80" stroke-linecap="round" stroke-width="2" opacity=".65"/>
+  </g>
+
+  <rect width="1600" height="1000" filter="url(#wood-grain)" opacity=".2"/>
+  <rect width="1600" height="1000" fill="url(#oak)" opacity=".08"/>
+</svg>

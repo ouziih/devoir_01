@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planning des Visios · Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Espace Prof</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>📊</span> <span>Tableau de bord</span></a></li>
+          <li><a href="cours-liste.html" class="sidebar-link"><span>📖</span> <span>Mes cours & leçons</span></a></li>
+          <li><a href="cours-nouveau.html" class="sidebar-link"><span>✏️</span> <span>Nouveau cours</span></a></li>
+          <li><a href="visios.html" class="sidebar-link active"><span>🎥</span> <span>Planning des visios</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🔴</span> <span>Salle hôte live</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Gestion des Ateliers Live</h2>
+        <button class="btn btn-primary btn-sm" data-modal-target="modal-new-visio">+ Planifier une visio</button>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Cours magistraux et revues en direct</div>
+            <h1 style="font-size: 3.25rem;">Planning & Sessions Vidéo</h1>
+          </div>
+          <button class="btn btn-secondary btn-sm" data-modal-target="modal-new-visio">+ Nouvelle séance</button>
+        </div>
+
+        <!-- Session en Direct Actuelle -->
+        <div class="sk card-tilt-1" style="padding: 2rem; background: #FAF5E8; border-left: 6px solid var(--c-orange); margin-bottom: 2.5rem;">
+          <div class="scotch"></div>
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <div>
+              <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.35rem;">
+                <span class="sticker sticker-live">● EN COURS MAINTENANT</span>
+                <span style="font-size: 1.1rem; color: var(--c-graphite-60);">Débutée à 14:30</span>
+              </div>
+              <h2 style="font-size: 2.2rem; margin-bottom: 0.25rem;">
+                Atelier Live : Revue de code & Composants React
+              </h2>
+              <p style="color: var(--c-graphite-60); margin: 0;">
+                Cours : « React Concept Lab » · 18 apprenants connectés
+              </p>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+              <a href="visio.html" class="btn btn-primary btn-lg">Entrer comme Hôte →</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tableau des séances programmées et passées -->
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          <h2 style="font-size: 2.2rem; margin-bottom: 1.5rem;">Historique et Sessions à venir</h2>
+
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Titre de l'atelier</th>
+                  <th>Cours rattaché</th>
+                  <th>Date & Heure</th>
+                  <th>Statut</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Atelier Live : Revue de code & Composants React</strong></td>
+                  <td>React Concept Lab</td>
+                  <td>25 nov. 2026 · 14h30</td>
+                  <td><span class="sticker sticker-live">En direct</span></td>
+                  <td style="text-align: right;">
+                    <a href="visio.html" class="btn btn-primary btn-sm">Rejoindre</a>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Session Pratique : Résolution d'exercices sur les Graphes</strong></td>
+                  <td>Algorithmique & Données</td>
+                  <td>27 nov. 2026 · 18h00</td>
+                  <td><span class="sticker sticker-draft">Planifiée</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="showSketchToast('Lien de session copié !');">Copier le lien</button>
+                    <button class="btn btn-danger btn-sm" onclick="showSketchToast('Séance annulée.');">Annuler</button>
+                  </td>
+                </tr>
+
+                <tr>
+                  <td><strong>Q&A : Démystifier les Hooks et useEffect</strong></td>
+                  <td>React Concept Lab</td>
+                  <td>20 nov. 2026 · 10h00</td>
+                  <td><span class="sticker sticker-completed">Terminée</span></td>
+                  <td style="text-align: right;">
+                    <span style="font-size: 0.95rem; color: var(--c-graphite-60);">Enregistrement archivé</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modale Planification de Visio -->
+  <div id="modal-new-visio" class="sketch-modal-overlay">
+    <div class="sketch-modal-sheet">
+      <div class="scotch"></div>
+      <button class="modal-close">×</button>
+      <h2>Planifier une session en visio</h2>
+      
+      <div class="field-group" style="margin-top: 1rem;">
+        <label class="field-label">Titre de la session en direct</label>
+        <input type="text" class="field-input" placeholder="ex: Atelier Debugging & Performance React">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Cours associé</label>
+        <select class="field-select">
+          <option>React Concept Lab & Architecture Frontend</option>
+          <option>Algorithmique, Structures de Données & Complexité</option>
+        </select>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+        <div class="field-group">
+          <label class="field-label">Date</label>
+          <input type="date" class="field-input" value="2026-11-28">
+        </div>
+        <div class="field-group">
+          <label class="field-label">Heure de début</label>
+          <input type="time" class="field-input" value="16:00">
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1.5rem;">
+        <button class="btn btn-outline" onclick="closeModal('modal-new-visio')">Annuler</button>
+        <button class="btn btn-primary" onclick="closeModal('modal-new-visio'); showSketchToast('Session live programmée et notifiée aux apprenants !');">Programmer la visio</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

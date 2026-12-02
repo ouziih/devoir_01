@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail du Cours · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Mon Cahier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>🏠</span> <span>Tableau de bord</span></a></li>
+          <li><a href="catalogue.html" class="sidebar-link active"><span>📚</span> <span>Catalogue des cours</span></a></li>
+          <li><a href="mes-cours.html" class="sidebar-link"><span>✏️</span> <span>Mes cours inscrits</span></a></li>
+          <li><a href="progression.html" class="sidebar-link"><span>📈</span> <span>Ma progression</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🎥</span> <span>Salle de visio</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="catalogue.html" class="btn btn-outline btn-sm">← Revenir au catalogue</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <a href="catalogue.html" style="font-family: var(--font-title); font-size: 1.4rem;">← Retour au catalogue</a>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+          <span class="sticker sticker-valid">Publié</span>
+          <div class="sketch-avatar">TP</div>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- En-tête du cours -->
+        <div class="sk card-tilt-1" style="padding: 2.5rem; margin-bottom: 2.5rem; position: relative;">
+          <div class="scotch"></div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.5rem;">
+            <div style="max-width: 780px;">
+              <div style="display: flex; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <span class="sticker sticker-valid">Intermédiaire</span>
+                <span class="sticker sticker-draft">Développement Web & Frontend</span>
+              </div>
+              <h1 style="font-size: 3.25rem; margin-bottom: 0.75rem;">
+                React Concept Lab & Architecture Frontend
+              </h1>
+              <p style="font-size: 1.35rem; color: var(--c-graphite); line-height: 1.5; margin-bottom: 1.5rem;">
+                26 ateliers en JavaScript moderne et composants réutilisables. Composition, gestion d'état, effets, hooks personnalisés et architecture frontend déclarative.
+              </p>
+
+              <!-- Infos enseignant et métriques -->
+              <div style="display: flex; gap: 2rem; align-items: center; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                  <div class="sketch-avatar sketch-avatar-lg">AN</div>
+                  <div>
+                    <strong style="font-family: var(--font-title); font-size: 1.45rem;">Dr. Aly Tall Niang</strong>
+                    <div style="font-size: 0.95rem; color: var(--c-graphite-60);">Enseignant-Chercheur & Architecte Web</div>
+                  </div>
+                </div>
+                <div style="border-left: 2px dashed var(--c-graphite-30); padding-left: 1.5rem;">
+                  <div style="font-size: 1.1rem;">📖 Contenu : <strong>3 modules · 5 leçons</strong></div>
+                  <div style="font-size: 1.1rem;">👥 Apprenants : <strong>26 inscrits</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloc Action Inscription / Accès -->
+            <div id="enrollment-action-box" style="min-width: 260px; text-align: center; background: #FAF5E6; border: 2px solid var(--c-graphite); border-radius: 8px; padding: 1.5rem;">
+              <div class="annotation-orange" style="justify-content: center; margin-bottom: 0.5rem;">
+                ✓ Vous êtes inscrit
+              </div>
+              <div style="font-size: 1.1rem; color: var(--c-graphite-60); margin-bottom: 1rem;">
+                Accès illimité à tous les modules.
+              </div>
+              <a href="lecon.html?id=crs-react-01&lid=les-r1" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 0.75rem;">
+                Ouvrir le lecteur de leçon →
+              </a>
+              <button class="btn btn-outline btn-sm" style="width: 100%;" onclick="toggleEnrollment()">
+                Se désinscrire du cours
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Programme Détaillé (Modules & Leçons selon schéma) -->
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2.5rem;">
+          <div>
+            <h2 style="font-size: 2.3rem; margin-bottom: 1.5rem;">Syllabus du cours</h2>
+
+            <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+              
+              <!-- Module 1 -->
+              <div class="sk" style="padding: 1.75rem;">
+                <div class="scotch scotch-left"></div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem; color: var(--c-blue);">
+                  Module 1 : Démarrer avec React et JSX
+                </h3>
+                <p style="color: var(--c-graphite-60); margin-bottom: 1rem;">
+                  Comprendre les fonctions de composants et la déclaration d'interfaces arborescentes.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                      <span>1. Introduction aux composants fonctionnels et JSX</span>
+                    </div>
+                    <span class="sticker sticker-valid">Terminé</span>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                      <span>2. Découper l'interface en briques réutilisables</span>
+                    </div>
+                    <span class="sticker sticker-valid">Terminé</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Module 2 -->
+              <div class="sk" style="padding: 1.75rem;">
+                <div class="scotch scotch-right"></div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem; color: var(--c-blue);">
+                  Module 2 : Transmettre des données et réagir aux événements
+                </h3>
+                <p style="color: var(--c-graphite-60); margin-bottom: 1rem;">
+                  Flux de données unidirectionnel et fonctions de callback.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                      <span>1. Props, typage et immutabilité des flux</span>
+                    </div>
+                    <span class="sticker sticker-valid">Terminé</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Module 3 -->
+              <div class="sk" style="padding: 1.75rem;">
+                <div class="scotch"></div>
+                <h3 style="font-size: 1.75rem; margin-bottom: 0.75rem; color: var(--c-blue);">
+                  Module 3 : Partager l'état et utiliser les effets
+                </h3>
+                <p style="color: var(--c-graphite-60); margin-bottom: 1rem;">
+                  Gestion fine de la réactivité locale et effets de bord.
+                </p>
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      <span style="color: var(--c-graphite-60);">○</span>
+                      <span>1. useState, cycle de vie et événements</span>
+                    </div>
+                    <span class="sticker sticker-pending">À faire</span>
+                  </div>
+
+                  <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0.85rem; background: var(--c-paper); border: 1.5px solid var(--c-graphite); border-radius: 6px;">
+                    <div style="display: flex; align-items: center; gap: 0.65rem;">
+                      <span style="color: var(--c-graphite-60);">○</span>
+                      <span>2. useEffect : synchronisation et nettoyage</span>
+                    </div>
+                    <span class="sticker sticker-pending">À faire</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Prérequis & Infos de l'atelier -->
+          <div>
+            <div class="sk card-tilt-2" style="padding: 2rem; margin-bottom: 2rem;">
+              <div class="scotch"></div>
+              <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Prérequis recommandés</h3>
+              <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem;">
+                <li style="display: flex; gap: 0.5rem; align-items: center;">
+                  <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                  <span>Bases solides en JavaScript moderne (ES6+, destructuring, promesses)</span>
+                </li>
+                <li style="display: flex; gap: 0.5rem; align-items: center;">
+                  <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                  <span>HTML sémantique et compréhension du DOM</span>
+                </li>
+                <li style="display: flex; gap: 0.5rem; align-items: center;">
+                  <span style="color: var(--c-blue); font-weight: 700;">✓</span>
+                  <span>Éditeur de code (VS Code ou Antigravity) et Node.js</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Visio connectée -->
+            <div class="sk card-tilt-3" style="padding: 2rem;">
+              <div class="scotch"></div>
+              <span class="sticker sticker-live">● Visio en direct</span>
+              <h3 style="font-size: 1.8rem; margin: 0.5rem 0;">Séance de Revue Live</h3>
+              <p style="color: var(--c-graphite-60); margin-bottom: 1rem;">
+                Le Dr. Aly Tall Niang est actuellement connecté pour répondre aux questions des apprenants.
+              </p>
+              <a href="visio.html" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">
+                Rejoindre la visio live →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    let isEnrolled = true;
+    function toggleEnrollment() {
+      isEnrolled = !isEnrolled;
+      const box = document.getElementById("enrollment-action-box");
+      if (isEnrolled) {
+        box.innerHTML = `
+          <div class="annotation-orange" style="justify-content: center; margin-bottom: 0.5rem;">
+            ✓ Vous êtes inscrit
+          </div>
+          <div style="font-size: 1.1rem; color: var(--c-graphite-60); margin-bottom: 1rem;">
+            Accès illimité à tous les modules.
+          </div>
+          <a href="lecon.html?id=crs-react-01&lid=les-r1" class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 0.75rem;">
+            Ouvrir le lecteur de leçon →
+          </a>
+          <button class="btn btn-outline btn-sm" style="width: 100%;" onclick="toggleEnrollment()">
+            Se désinscrire du cours
+          </button>
+        `;
+        showSketchToast("✓ Inscription immédiate confirmée !");
+      } else {
+        box.innerHTML = `
+          <div style="font-family: var(--font-title); font-size: 1.6rem; margin-bottom: 0.5rem;">
+            Cours non inscrit
+          </div>
+          <div style="font-size: 1rem; color: var(--c-graphite-60); margin-bottom: 1rem;">
+            Inscription directe sans délai d'attente.
+          </div>
+          <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="toggleEnrollment()">
+            S'inscrire immédiatement au cours →
+          </button>
+        `;
+        showSketchToast("Vous vous êtes désinscrit de ce cours.");
+      }
+    }
+  </script>
+</body>
+</html>

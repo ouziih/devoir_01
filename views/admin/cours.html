@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supervision des Cours · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link active"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Modération Globale des Cours (table courses)</h2>
+        <span class="sticker sticker-valid">Toutes Formations</span>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Statuts ENUM (draft | published) & deleted_at</div>
+            <h1 style="font-size: 3.25rem;">Tous les Cours de la Plateforme</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">4 cours répertoriés</span>
+        </div>
+
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Cours (title & id)</th>
+                  <th>Enseignant (teacher_id)</th>
+                  <th>Statut (status)</th>
+                  <th>Suppression douce (deleted_at)</th>
+                  <th style="text-align: right;">Modération</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr id="row-course-1">
+                  <td>
+                    <strong>React Concept Lab & Architecture Frontend</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-react-01 · 3 modules · 5 leçons</div>
+                  </td>
+                  <td>Dr. Aly Tall Niang (u-prof-01)</td>
+                  <td><span class="sticker sticker-published">● Publié</span></td>
+                  <td><span style="color: var(--c-graphite-60);">NULL (Actif)</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="showSketchToast('Statut basculé en brouillon.');">Dépublier</button>
+                    <button class="btn btn-danger btn-sm" onclick="showSketchToast('deleted_at horodaté (soft delete).');">Archiver</button>
+                  </td>
+                </tr>
+
+                <tr id="row-course-2">
+                  <td>
+                    <strong>Algorithmique, Structures de Données & Complexité</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-algo-02 · 2 modules · 4 leçons</div>
+                  </td>
+                  <td>Dr. Aly Tall Niang (u-prof-01)</td>
+                  <td><span class="sticker sticker-published">● Publié</span></td>
+                  <td><span style="color: var(--c-graphite-60);">NULL (Actif)</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="showSketchToast('Statut basculé en brouillon.');">Dépublier</button>
+                    <button class="btn btn-danger btn-sm" onclick="showSketchToast('Cours archivé.');">Archiver</button>
+                  </td>
+                </tr>
+
+                <tr id="row-course-3">
+                  <td>
+                    <strong>Design System, Typographie & UI « Cahier de Croquis »</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-uiux-03 · 4 modules · 8 leçons</div>
+                  </td>
+                  <td>Sophie Esquisse (u-prof-02)</td>
+                  <td><span class="sticker sticker-published">● Publié</span></td>
+                  <td><span style="color: var(--c-graphite-60);">NULL (Actif)</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-outline btn-sm" onclick="showSketchToast('Statut basculé en brouillon.');">Dépublier</button>
+                    <button class="btn btn-danger btn-sm">Archiver</button>
+                  </td>
+                </tr>
+
+                <tr id="row-course-4">
+                  <td>
+                    <strong>Architecture Backend, APIs REST & Modélisation SQL</strong>
+                    <div style="font-size: 0.85rem; color: var(--c-graphite-60);">crs-api-04 · 1 module · 2 leçons</div>
+                  </td>
+                  <td>Sophie Esquisse (u-prof-02)</td>
+                  <td><span class="sticker sticker-draft">✎ Brouillon</span></td>
+                  <td><span style="color: var(--c-graphite-60);">NULL (Actif)</span></td>
+                  <td style="text-align: right;">
+                    <button class="btn btn-secondary btn-sm" onclick="publishCourse('row-course-4')">● Valider & Publier</button>
+                    <button class="btn btn-danger btn-sm" onclick="showSketchToast('deleted_at renseigné.');">Supprimer</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+  <script>
+    function publishCourse(rowId) {
+      const row = document.getElementById(rowId);
+      const badge = row.querySelector('.sticker');
+      badge.className = 'sticker sticker-published';
+      badge.textContent = '● Publié';
+      showSketchToast('Statut passé à published dans la base !');
+    }
+  </script>
+</body>
+</html>

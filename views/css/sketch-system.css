@@ -1,0 +1,1044 @@
+/* ==========================================================================
+   PLATEFORME DE COURS « CAHIER DE CROQUIS » - DESIGN SYSTEM
+   Palette :
+     Papier (fond) : #F6F1E4
+     Papier clair (cartes) : #FBF8EE
+     Graphite (texte, traits) : #2A2A2E
+     Bleu stylo bille (actions, liens, coches) : #1F3FD6
+     Orange crayon (annotations, alertes >= 24px) : #D4491A
+     Vert surligneur (état actif, succès) : #C9F26B
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Patrick+Hand&display=swap');
+
+:root {
+  --c-paper: #F6F1E4;
+  --c-card: #FBF8EE;
+  --c-graphite: #2A2A2E;
+  --c-graphite-60: rgba(42, 42, 46, 0.6);
+  --c-graphite-30: rgba(42, 42, 46, 0.2);
+  --c-graphite-10: rgba(42, 42, 46, 0.08);
+  --c-blue: #1F3FD6;
+  --c-blue-15: rgba(31, 63, 214, 0.15);
+  --c-orange: #D4491A;
+  --c-orange-15: rgba(212, 73, 26, 0.15);
+  --c-green: #C9F26B;
+  --c-green-25: rgba(201, 242, 107, 0.35);
+
+  --font-title: 'Caveat', cursive, sans-serif;
+  --font-body: 'Patrick Hand', cursive, sans-serif;
+  --font-lesson: 'DM Sans', system-ui, -apple-system, sans-serif;
+
+  --border-rough: 2.5px solid var(--c-graphite);
+  --radius-sketch: 6px 12px 5px 14px;
+  --radius-sketch-alt: 12px 5px 14px 6px;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & Base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--c-paper);
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--c-paper);
+  color: var(--c-graphite);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  position: relative;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Focus accessible */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--c-blue) !important;
+  outline-offset: 3px !important;
+}
+
+/* Grain de papier global */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.25'/%3E%3C/svg%3E");
+}
+
+/* Marge rouge discrète pour les pages publiques */
+body.public-notebook::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 64px;
+  width: 2px;
+  background-color: rgba(212, 73, 26, 0.4);
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  body.public-notebook::before {
+    left: 20px;
+    opacity: 0.3;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Typographie
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-title);
+  color: var(--c-graphite);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+h1 { font-size: 3.25rem; }
+h2 { font-size: 2.35rem; }
+h3 { font-size: 1.85rem; }
+h4 { font-size: 1.5rem; }
+
+p {
+  margin-bottom: 0.75rem;
+}
+
+a {
+  color: var(--c-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: opacity 0.15s ease;
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+.text-graphite { color: var(--c-graphite); }
+.text-blue { color: var(--c-blue); }
+.text-orange { color: var(--c-orange); }
+.text-muted { color: var(--c-graphite-60); }
+.font-title { font-family: var(--font-title); }
+.font-body { font-family: var(--font-body); }
+.font-lesson { font-family: var(--font-lesson); line-height: 1.6; }
+
+/* --------------------------------------------------------------------------
+   Grammaire visuelle Sketch : .sk, .hatch, .hl, scotch
+   -------------------------------------------------------------------------- */
+
+/* Double bordure irrégulière façon croquis */
+.sk {
+  position: relative;
+  isolation: isolate;
+  background: var(--c-card);
+  border-radius: 6px 11px 5px 13px;
+}
+
+.sk::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2.5px solid var(--c-graphite);
+  border-radius: 6px 11px 5px 13px;
+  filter: url(#rough);
+}
+
+.sk::after {
+  content: "";
+  position: absolute;
+  inset: 3px -2px -3px 2px;
+  z-index: -1;
+  border: 1.5px solid rgba(42, 42, 46, 0.6);
+  border-radius: 9px 5px 12px 6px;
+  filter: url(#rough2);
+  transform: rotate(-0.4deg);
+  pointer-events: none;
+}
+
+/* Carte simple sans double contour trop lourd */
+.sk-simple {
+  position: relative;
+  background: var(--c-card);
+  border: 2px solid var(--c-graphite);
+  border-radius: 7px 11px 6px 12px;
+  filter: url(#rough2);
+}
+
+/* Cartes pivotées avec redressement au survol */
+.card-tilt-1 { transform: rotate(-1.2deg); }
+.card-tilt-2 { transform: rotate(1.1deg); }
+.card-tilt-3 { transform: rotate(-0.7deg); }
+.card-tilt-4 { transform: rotate(0.8deg); }
+
+.card-interactive {
+  transition: transform 0.22s cubic-bezier(0.2, 0, 0.2, 1), box-shadow 0.22s ease;
+}
+
+.card-interactive:hover {
+  transform: rotate(0deg) translateY(-5px) !important;
+  box-shadow: 2px 8px 16px rgba(42, 42, 46, 0.12);
+}
+
+/* Scotch / Ruban adhésif sur cartes */
+.scotch {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 90px;
+  height: 24px;
+  background: rgba(245, 241, 215, 0.75);
+  border-left: 2px dashed rgba(190, 180, 140, 0.5);
+  border-right: 2px dashed rgba(190, 180, 140, 0.5);
+  box-shadow: 0 1px 3px rgba(42, 42, 46, 0.08);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.scotch-left {
+  left: 24%;
+  transform: rotate(-3deg);
+}
+
+.scotch-right {
+  left: 76%;
+  transform: rotate(2.5deg);
+}
+
+.scotch-corner {
+  top: -8px;
+  right: -10px;
+  left: auto;
+  width: 60px;
+  height: 22px;
+  transform: rotate(38deg);
+}
+
+/* Hachures au crayon & stylo */
+.hatch-blue {
+  background: repeating-linear-gradient(135deg, var(--c-blue) 0 2px, transparent 2px 8px);
+}
+
+.hatch-graphite {
+  background: repeating-linear-gradient(135deg, var(--c-graphite) 0 2px, transparent 2px 8px);
+}
+
+.hatch-orange {
+  background: repeating-linear-gradient(135deg, var(--c-orange) 0 2px, transparent 2px 8px);
+}
+
+.hatch-green {
+  background: repeating-linear-gradient(135deg, rgba(201, 242, 107, 0.7) 0 3px, transparent 3px 9px);
+}
+
+/* Surlignage vert fluo */
+.hl {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+}
+
+.hl::before {
+  content: "";
+  position: absolute;
+  inset: 32% -6px -2%;
+  z-index: -1;
+  background: var(--c-green);
+  transform: rotate(-1.2deg);
+  filter: url(#rough2);
+  border-radius: 3px 6px 4px 5px;
+}
+
+.hl-orange::before {
+  background: rgba(212, 73, 26, 0.3);
+}
+
+/* Rature manuscrite / Correction */
+.rature {
+  position: relative;
+  display: inline-block;
+  color: var(--c-graphite-60);
+}
+
+.rature::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 3px;
+  background: var(--c-orange);
+  transform: rotate(-3deg);
+  filter: url(#rough2);
+}
+
+/* Annotations manuscrites orange (>= 24px) */
+.annotation-orange {
+  font-family: var(--font-title);
+  color: var(--c-orange);
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transform: rotate(-2deg);
+}
+
+/* --------------------------------------------------------------------------
+   Composants : Boutons
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  padding: 0.45rem 1.35rem;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 6px 12px 5px 11px;
+  border: 2px solid var(--c-graphite);
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  line-height: 1.1;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  transform: translateY(-2px) rotate(-0.5deg);
+  box-shadow: 2px 4px 0 var(--c-graphite);
+  opacity: 1;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: none;
+}
+
+/* Primaire : Bleu stylo bille */
+.btn-primary {
+  background-color: var(--c-blue);
+  color: #FBF8EE;
+  border-color: var(--c-graphite);
+}
+
+.btn-primary:hover {
+  background-color: #162fb3;
+  color: #FFFFFF;
+}
+
+/* Secondaire : Vert surligneur */
+.btn-secondary {
+  background-color: var(--c-green);
+  color: var(--c-graphite);
+  border-color: var(--c-graphite);
+}
+
+.btn-secondary:hover {
+  background-color: #bbf048;
+}
+
+/* Danger : Orange crayon */
+.btn-danger {
+  background-color: var(--c-orange);
+  color: #FBF8EE;
+  border-color: var(--c-graphite);
+}
+
+.btn-danger:hover {
+  background-color: #b93b11;
+  color: #FFFFFF;
+}
+
+/* Contour / Papier croquis */
+.btn-outline {
+  background-color: var(--c-card);
+  color: var(--c-graphite);
+}
+
+.btn-outline:hover {
+  background-color: #F3EBD3;
+}
+
+.btn-sm {
+  font-size: 1.15rem;
+  padding: 0.25rem 0.85rem;
+  border-width: 1.5px;
+}
+
+.btn-lg {
+  font-size: 1.6rem;
+  padding: 0.65rem 1.85rem;
+}
+
+.btn-icon {
+  width: 2.65rem;
+  height: 2.65rem;
+  padding: 0;
+  border-radius: 50% 45% 55% 48%;
+}
+
+/* --------------------------------------------------------------------------
+   Badges « Sticker »
+   -------------------------------------------------------------------------- */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.15rem 0.75rem;
+  border: 1.8px solid var(--c-graphite);
+  border-radius: 14px 6px 15px 5px;
+  background-color: var(--c-card);
+  color: var(--c-graphite);
+  box-shadow: 1px 2px 0 rgba(42, 42, 46, 0.15);
+  transform: rotate(-1deg);
+  white-space: nowrap;
+}
+
+.sticker-valid,
+.sticker-accepted,
+.sticker-completed {
+  background-color: var(--c-green);
+  color: var(--c-graphite);
+  transform: rotate(1deg);
+}
+
+.sticker-pending,
+.sticker-draft {
+  background-color: #FFF3C4;
+  color: var(--c-graphite);
+  transform: rotate(-1.5deg);
+}
+
+.sticker-refused {
+  background-color: #FDD8D0;
+  color: var(--c-orange);
+  border-color: var(--c-orange);
+  transform: rotate(1.5deg);
+}
+
+.sticker-live {
+  background-color: var(--c-orange);
+  color: #FFFFFF;
+  border-color: var(--c-graphite);
+  transform: rotate(-1deg);
+  animation: pulse-live 1.8s infinite ease-in-out;
+}
+
+.sticker-published {
+  background-color: #D2E3FC;
+  color: var(--c-blue);
+  border-color: var(--c-blue);
+}
+
+@keyframes pulse-live {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.05) rotate(-1deg); }
+}
+
+/* --------------------------------------------------------------------------
+   Formulaires (Fields)
+   -------------------------------------------------------------------------- */
+.field-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.field-label {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--c-graphite);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.field-input,
+.field-textarea,
+.field-select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  color: var(--c-graphite);
+  background-color: var(--c-card);
+  border: 2px solid var(--c-graphite);
+  border-radius: 6px 10px 5px 12px;
+  padding: 0.6rem 0.85rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  filter: url(#rough2);
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  background-color: #FFFFFF;
+  border-color: var(--c-blue);
+}
+
+.field-textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.field-error {
+  font-family: var(--font-title);
+  color: var(--c-orange);
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.2rem;
+}
+
+.field-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+}
+
+.sketch-checkbox {
+  appearance: none;
+  width: 1.45rem;
+  height: 1.45rem;
+  background-color: var(--c-card);
+  border: 2px solid var(--c-graphite);
+  border-radius: 4px 6px 5px 7px;
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  transition: background-color 0.15s;
+}
+
+.sketch-checkbox:checked {
+  background-color: var(--c-card);
+  border-color: var(--c-blue);
+}
+
+.sketch-checkbox:checked::after {
+  content: "✓";
+  font-family: var(--font-title);
+  color: var(--c-blue);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Barre de progression hachurée
+   -------------------------------------------------------------------------- */
+.sketch-progress {
+  width: 100%;
+  height: 18px;
+  background-color: var(--c-card);
+  border: 2px solid var(--c-graphite);
+  border-radius: 4px 8px 5px 9px;
+  overflow: hidden;
+  position: relative;
+}
+
+.sketch-progress-bar {
+  height: 100%;
+  background: repeating-linear-gradient(135deg, var(--c-blue) 0 2px, transparent 2px 7px);
+  background-color: rgba(31, 63, 214, 0.15);
+  border-right: 2px solid var(--c-graphite);
+  transition: width 0.4s ease;
+}
+
+.sketch-progress-bar.success {
+  background: repeating-linear-gradient(135deg, var(--c-green) 0 3px, transparent 3px 7px);
+  background-color: var(--c-green);
+}
+
+/* --------------------------------------------------------------------------
+   Data Table façon cahier
+   -------------------------------------------------------------------------- */
+.sketch-table-wrapper {
+  overflow-x: auto;
+  border-radius: 6px 11px 5px 13px;
+}
+
+.sketch-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+}
+
+.sketch-table th {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 2.5px solid var(--c-graphite);
+  color: var(--c-graphite);
+}
+
+.sketch-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1.5px dashed var(--c-graphite-30);
+  vertical-align: middle;
+}
+
+.sketch-table tr:hover td {
+  background-color: rgba(201, 242, 107, 0.15);
+}
+
+/* Pagination */
+.sketch-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1rem 0;
+  font-family: var(--font-title);
+  font-size: 1.25rem;
+}
+
+.sketch-page-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.8px solid var(--c-graphite);
+  border-radius: 5px 9px 4px 8px;
+  background: var(--c-card);
+  cursor: pointer;
+  text-decoration: none;
+  color: var(--c-graphite);
+}
+
+.sketch-page-btn.active {
+  background-color: var(--c-blue);
+  color: #FBF8EE;
+}
+
+/* --------------------------------------------------------------------------
+   Onglets (Tabs en languettes de cahier)
+   -------------------------------------------------------------------------- */
+.sketch-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  border-bottom: 2.5px solid var(--c-graphite);
+  padding: 0 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.sketch-tab {
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 0.4rem 1.25rem 0.3rem;
+  background: #EAE3CF;
+  color: var(--c-graphite);
+  border: 2px solid var(--c-graphite);
+  border-bottom: none;
+  border-radius: 8px 10px 0 0;
+  cursor: pointer;
+  text-decoration: none;
+  position: relative;
+  top: 2.5px;
+  transition: all 0.15s ease;
+}
+
+.sketch-tab:hover {
+  background: var(--c-card);
+}
+
+.sketch-tab.active {
+  background: var(--c-card);
+  border-bottom: 2.5px solid var(--c-card);
+  box-shadow: 0 -2px 0 var(--c-green);
+}
+
+/* --------------------------------------------------------------------------
+   Modale (Feuille de travers avec scotch)
+   -------------------------------------------------------------------------- */
+.sketch-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 42, 46, 0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1.5rem;
+  backdrop-filter: blur(2px);
+}
+
+.sketch-modal-overlay.active {
+  display: flex;
+}
+
+.sketch-modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  background: var(--c-card);
+  padding: 2.25rem 2rem 1.75rem;
+  border-radius: 8px 14px 7px 15px;
+  border: 2.5px solid var(--c-graphite);
+  transform: rotate(-1.2deg);
+  box-shadow: 4px 12px 30px rgba(42, 42, 46, 0.25);
+  filter: url(#rough2);
+}
+
+.sketch-modal-sheet .modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: none;
+  border: none;
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--c-graphite);
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Toast (Post-it avec scotch)
+   -------------------------------------------------------------------------- */
+.sketch-toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.sketch-toast {
+  position: relative;
+  pointer-events: auto;
+  min-width: 280px;
+  max-width: 360px;
+  background: #FFF9D2;
+  border: 2px solid var(--c-graphite);
+  border-radius: 4px 10px 5px 12px;
+  padding: 1rem 1.25rem 0.85rem;
+  box-shadow: 2px 6px 14px rgba(42, 42, 46, 0.15);
+  transform: rotate(1.2deg);
+  animation: slide-in 0.3s ease-out;
+}
+
+@keyframes slide-in {
+  from { transform: translateX(120%) rotate(4deg); opacity: 0; }
+  to { transform: translateX(0) rotate(1.2deg); opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
+   Avatar croquis avec hachures
+   -------------------------------------------------------------------------- */
+.sketch-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50% 48% 52% 47%;
+  border: 2px solid var(--c-graphite);
+  background-color: #E6DECA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--c-graphite);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.sketch-avatar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(135deg, rgba(42, 42, 46, 0.1) 0 1px, transparent 1px 4px);
+  pointer-events: none;
+}
+
+.sketch-avatar-lg {
+  width: 72px;
+  height: 72px;
+  font-size: 2.2rem;
+  border-width: 2.5px;
+}
+
+/* --------------------------------------------------------------------------
+   Empty State (Doodle croquis)
+   -------------------------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state .doodle {
+  width: 120px;
+  height: 120px;
+  margin-bottom: 1rem;
+  stroke: var(--c-graphite);
+  fill: none;
+  stroke-width: 2.2;
+  filter: url(#rough2);
+}
+
+.empty-state h3 {
+  font-size: 1.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.empty-state p {
+  color: var(--c-graphite-60);
+  max-width: 400px;
+}
+
+/* --------------------------------------------------------------------------
+   Layout Dashboard (Learner / Teacher / Admin)
+   -------------------------------------------------------------------------- */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sidebar {
+  background-color: #EFE8D6;
+  border-right: 2.5px solid var(--c-graphite);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 1024px) {
+  .sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-bottom: 2.5px solid var(--c-graphite);
+  }
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--c-graphite);
+  text-decoration: none;
+  margin-bottom: 2rem;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--c-graphite);
+  text-decoration: none;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px 11px 5px 12px;
+  border: 2px solid transparent;
+  transition: all 0.15s ease;
+}
+
+.sidebar-link:hover {
+  background-color: var(--c-card);
+  border-color: var(--c-graphite);
+  transform: translateX(4px);
+}
+
+.sidebar-link.active {
+  background-color: var(--c-green);
+  border-color: var(--c-graphite);
+  box-shadow: 2px 2px 0 var(--c-graphite);
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 2.5rem;
+  border-bottom: 2px dashed var(--c-graphite-30);
+  background-color: var(--c-paper);
+}
+
+.content-container {
+  padding: 2.25rem 2.5rem 4rem;
+  max-width: 1440px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 1rem 1.25rem;
+  }
+  .content-container {
+    padding: 1.25rem 1.25rem 3rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Salle de visio (VideoRoom)
+   -------------------------------------------------------------------------- */
+.video-room-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  height: calc(100vh - 120px);
+}
+
+@media (max-width: 1024px) {
+  .video-room-container {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.video-stage {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.video-screen {
+  flex: 1;
+  background-color: #202024;
+  border-radius: 8px 12px 7px 14px;
+  border: 3px solid var(--c-graphite);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+}
+
+.video-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.video-sidechat {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-card);
+  border-radius: 8px 12px 7px 14px;
+  border: 2.5px solid var(--c-graphite);
+  height: 100%;
+  overflow: hidden;
+}
+
+.video-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.chat-bubble {
+  padding: 0.5rem 0.85rem;
+  background: #EFE8D6;
+  border: 1.5px solid var(--c-graphite);
+  border-radius: 6px 12px 8px 10px;
+  font-size: 1rem;
+}
+
+.chat-bubble.mine {
+  background: var(--c-green-25);
+  align-self: flex-end;
+}
+
+/* --------------------------------------------------------------------------
+   Animations et Accessibilité
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-interactive:hover {
+    transform: none !important;
+  }
+  .btn:hover {
+    transform: none !important;
+  }
+}

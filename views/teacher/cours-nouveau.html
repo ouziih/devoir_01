@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un Nouveau Cours · Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Espace Prof</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>📊</span> <span>Tableau de bord</span></a></li>
+          <li><a href="cours-liste.html" class="sidebar-link"><span>📖</span> <span>Mes cours & leçons</span></a></li>
+          <li><a href="cours-nouveau.html" class="sidebar-link active"><span>✏️</span> <span>Nouveau cours</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Planning des visios</span></a></li>
+          <li><a href="visio.html" class="sidebar-link"><span>🔴</span> <span>Salle hôte live</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="cours-liste.html" class="btn btn-outline btn-sm">← Annuler et revenir</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <a href="cours-liste.html" style="font-family: var(--font-title); font-size: 1.3rem;">← Annuler la création</a>
+        <span class="sticker sticker-draft">Nouveau Brouillon</span>
+      </header>
+
+      <div class="content-container">
+        <div style="max-width: 860px; margin: 0 auto;">
+          <div class="annotation-orange">✏ Ouvrir un nouveau carnet de formation</div>
+          <h1 style="font-size: 3.25rem; margin-bottom: 0.5rem;">Création d'un Nouveau Cours</h1>
+          <p style="font-size: 1.3rem; color: var(--c-graphite-60); margin-bottom: 2rem;">
+            Renseignez les détails généraux de votre cours. Vous pourrez ensuite ajouter les modules et les leçons.
+          </p>
+
+          <form action="cours-detail.html?id=crs_new" method="GET" class="sk card-tilt-1" style="padding: 2.5rem; position: relative;" onsubmit="event.preventDefault(); showSketchToast('Nouveau cours créé en brouillon ! Redirection...'); setTimeout(() => { window.location.href = 'cours-detail.html?id=crs_1'; }, 1500);">
+            <div class="scotch"></div>
+
+            <div class="field-group">
+              <label class="field-label" for="crs-title">Titre du cours d'art</label>
+              <input type="text" id="crs-title" class="field-input" placeholder="ex: Lavis d'encre et paysages brumeux" required value="Lavis d'encre et paysages brumeux">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="crs-desc">Description pédagogique et objectifs</label>
+              <textarea id="crs-desc" class="field-textarea" placeholder="Expliquez ce que vos élèves vont apprendre et pratiquer...">Une exploration pas-à-pas de l'eau, du papier absorbant et des dégradés d'encre de Chine pour restituer l'atmosphère des montagnes et des rivières.</textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="field-group">
+                <label class="field-label" for="crs-cat">Catégorie</label>
+                <select id="crs-cat" class="field-select" required>
+                  <option value="cat_1">Dessin Fondamental & Perspective</option>
+                  <option value="cat_2" selected>Théorie de la Couleur & Encre</option>
+                  <option value="cat_3">Croquis sur le Vif & Carnet de Voyage</option>
+                  <option value="cat_4">Illustration Digitale & Textures</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="crs-level">Niveau requis</label>
+                <select id="crs-level" class="field-select" required>
+                  <option>Débutant</option>
+                  <option selected>Intermédiaire</option>
+                  <option>Avancé</option>
+                  <option>Tous niveaux</option>
+                </select>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+              <div class="field-group">
+                <label class="field-label" for="crs-duration">Durée estimée</label>
+                <input type="text" id="crs-duration" class="field-input" placeholder="ex: 5 heures" value="6 heures">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="crs-status">Statut de diffusion</label>
+                <select id="crs-status" class="field-select">
+                  <option value="draft" selected>✎ Brouillon (invisible aux élèves)</option>
+                  <option value="published">● Publié (accessible au catalogue)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="crs-cover">Description de l'illustration de couverture</label>
+              <input type="text" id="crs-cover" class="field-input" placeholder="ex: Pinceau oriental et flacon d'encre" value="Pinceau sumi-e et nuages d'encre">
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; border-top: 2px dashed var(--c-graphite-30); padding-top: 1.5rem;">
+              <a href="cours-liste.html" class="btn btn-outline">Annuler</a>
+              <button type="submit" class="btn btn-primary btn-lg">
+                Créer et passer aux modules & leçons →
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

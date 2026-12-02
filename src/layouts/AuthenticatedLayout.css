@@ -1,0 +1,188 @@
+.authenticated-layout {
+  --layout-paper: var(--c-paper);
+  --layout-card: var(--c-card);
+  --layout-graphite: var(--c-graphite);
+  --layout-muted: var(--c-graphite-60);
+  --layout-blue: var(--c-blue);
+  --layout-green: var(--c-green);
+
+  background: var(--layout-paper);
+  color: var(--layout-graphite);
+  display: grid;
+  font-family: var(--font-body);
+  grid-template-columns: 260px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+.authenticated-layout__sidebar {
+  align-self: start;
+  background: #efe8d6;
+  border-right: 2px solid var(--layout-graphite);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  padding: 1.5rem 1.25rem;
+  position: sticky;
+  top: 0;
+}
+
+.authenticated-layout__brand {
+  color: var(--layout-graphite);
+  font-family: var(--font-title);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+  text-decoration: none;
+}
+
+.authenticated-layout__nav {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.authenticated-layout__identity {
+  align-items: center;
+  border-top: 1px dashed rgba(42, 42, 46, 0.3);
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.authenticated-layout__identity > div {
+  display: grid;
+  min-width: 0;
+}
+
+.authenticated-layout__identity strong {
+  overflow-wrap: anywhere;
+}
+
+.authenticated-layout__identity > div > span {
+  color: var(--layout-muted);
+  font-size: 0.9rem;
+}
+
+.authenticated-layout__avatar {
+  align-items: center;
+  background: var(--layout-card);
+  border: 1.5px solid var(--layout-graphite);
+  border-radius: 50%;
+  display: flex;
+  flex: 0 0 2.5rem;
+  font-weight: 700;
+  height: 2.5rem;
+  justify-content: center;
+}
+
+.authenticated-layout__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.authenticated-layout__topbar {
+  align-items: center;
+  border-bottom: 1px dashed rgba(42, 42, 46, 0.3);
+  display: flex;
+  font-weight: 700;
+  justify-content: space-between;
+  min-height: 4.5rem;
+  padding: 1rem 2rem;
+}
+
+.authenticated-layout__topbar-actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+}
+
+.authenticated-layout__topbar-actions > span {
+  color: var(--layout-blue);
+}
+
+.authenticated-layout__logout {
+  background: var(--layout-card);
+  border: 1px solid var(--layout-graphite);
+  border-radius: 4px 8px 5px 7px;
+  color: var(--layout-graphite);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.45rem 0.75rem;
+  transition: background-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.authenticated-layout__logout:hover {
+  background: #fff3b0;
+  box-shadow: 2px 3px 0 rgba(42, 42, 46, 0.16);
+  transform: translateY(-1px);
+}
+
+.authenticated-layout__logout:focus-visible {
+  outline: 3px solid var(--layout-blue);
+  outline-offset: 3px;
+}
+
+.authenticated-layout__content {
+  flex: 1;
+  padding: 2rem;
+}
+
+@media (max-width: 760px) {
+  .authenticated-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .authenticated-layout__sidebar {
+    border-bottom: 2px solid var(--layout-graphite);
+    border-right: 0;
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    overflow: visible;
+    padding: 1rem 1.25rem;
+    position: static;
+  }
+
+  .authenticated-layout__brand {
+    margin-bottom: 1rem;
+  }
+
+  .authenticated-layout__identity {
+    margin-top: 1rem;
+  }
+
+  .authenticated-layout__topbar,
+  .authenticated-layout__content {
+    padding: 1.25rem;
+  }
+
+  .authenticated-layout__topbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .authenticated-layout__topbar-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .authenticated-layout__logout {
+    transition: none;
+  }
+}
+
+.authenticated-layout--live { grid-template-columns: minmax(0, 1fr); min-height: 100vh; }
+.authenticated-layout--live .authenticated-layout__main { min-height: 100vh; }
+.authenticated-layout--live .authenticated-layout__content { display: flex; flex: 1; min-width: 0; padding: 0; }
+.authenticated-layout--live .authenticated-layout__content > * { flex: 1; min-width: 0; }

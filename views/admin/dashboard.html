@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Administrateur · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <div style="margin-bottom: 1.5rem; padding: 0.5rem 0.75rem; background: var(--c-card); border: 1.5px solid var(--c-graphite); border-radius: 8px;">
+          <div style="font-size: 0.95rem; color: var(--c-graphite-60);">Direction de la plateforme</div>
+          <strong style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-orange);">Claire Fontaine (Admin)</strong>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link active"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <div style="font-size: 0.9rem; color: var(--c-graphite-60); margin-bottom: 0.5rem;">Tester les autres vues :</div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="../learner/dashboard.html" class="btn btn-outline btn-sm">Élève</a>
+          <a href="../teacher/dashboard.html" class="btn btn-outline btn-sm">Prof</a>
+          <a href="../public/connexion.html" class="btn btn-danger btn-sm">Sortir</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="sticker sticker-valid">Super-Administration Globale</span></div>
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <div class="sketch-avatar sketch-avatar-lg" style="width: 44px; height: 44px; font-size: 1.3rem; background: #FFDEC9;">CF</div>
+          <div>
+            <strong style="font-family: var(--font-title); font-size: 1.3rem;">Claire Fontaine</strong>
+            <div style="font-size: 0.85rem; color: var(--c-graphite-60);">admin@cahier.edu</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Chiffres Clés de la Plateforme -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Supervision générale et modération</div>
+            <h1 style="font-size: 3.25rem;">Console d'Administration</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">Session Sécurisée</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+          
+          <div class="sk card-tilt-1" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Total Utilisateurs</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-blue); line-height: 1;">
+              148
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-graphite-60); margin-top: 0.5rem;">table users (admin, profs, élèves)</div>
+          </div>
+
+          <div class="sk card-tilt-2" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Formations Actives</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-graphite); line-height: 1;">
+              4
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-graphite-60); margin-top: 0.5rem;">3 publiées · 1 brouillon</div>
+          </div>
+
+          <div class="sk card-tilt-3" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Total Inscriptions</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-graphite); line-height: 1;">
+              52
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-graphite-60); margin-top: 0.5rem;">table enrollments active</div>
+          </div>
+
+          <div class="sk card-tilt-4" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Visio en Direct</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-orange); line-height: 1;">
+              1 live
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-orange); margin-top: 0.5rem;">18 apprenants connectés</div>
+          </div>
+
+        </div>
+
+        <!-- Deux Colonnes : Éléments à valider & Activité récente -->
+        <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2.5rem;">
+          
+          <div class="sk" style="padding: 2rem;">
+            <div class="scotch scotch-left"></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
+              <h2 style="font-size: 2.2rem;">Actions Requises</h2>
+              <span class="sticker sticker-pending">À modérer</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <div style="padding: 1rem; background: var(--c-paper); border: 2px solid var(--c-graphite); border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <strong style="font-size: 1.2rem;">Cours en attente de publication : « Architecture Backend »</strong>
+                  <span class="sticker sticker-draft">draft</span>
+                </div>
+                <p style="font-size: 0.95rem; color: var(--c-graphite-60); margin-bottom: 0.75rem;">
+                  Déposé par Sophie Esquisse · ID: crs-api-04
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-secondary btn-sm" onclick="showSketchToast('Cours publié avec succès !');">Passer en Published</button>
+                  <a href="cours.html" class="btn btn-outline btn-sm">Inspecter</a>
+                </div>
+              </div>
+
+              <div style="padding: 1rem; background: var(--c-paper); border: 2px solid var(--c-graphite); border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                  <strong style="font-size: 1.2rem;">Email non vérifié : « Camille Graphique »</strong>
+                  <span class="sticker sticker-pending">email_verified_at NULL</span>
+                </div>
+                <p style="font-size: 0.95rem; color: var(--c-graphite-60); margin-bottom: 0.75rem;">
+                  Compte créé le 24 nov. · En attente de confirmation
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-primary btn-sm" onclick="showSketchToast('Lien de vérification renvoyé.');">Renvoyer email de vérification</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sk card-tilt-2" style="padding: 2rem;">
+            <div class="scotch"></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5rem;">
+              <h2 style="font-size: 2.2rem;">Journal Récent</h2>
+              <a href="journal.html" style="font-family: var(--font-title); font-size: 1.2rem;">Voir tout (logs) →</a>
+            </div>
+
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 1rem; font-size: 1.05rem;">
+              <li style="padding-bottom: 0.75rem; border-bottom: 1.5px dashed var(--c-graphite-30);">
+                <div style="font-size: 0.85rem; color: var(--c-graphite-60);">Aujourd'hui à 14:30</div>
+                <div><strong>Dr. Aly Tall Niang</strong> a démarré la visio <em>« Revue de code live »</em>.</div>
+              </li>
+              <li style="padding-bottom: 0.75rem; border-bottom: 1.5px dashed var(--c-graphite-30);">
+                <div style="font-size: 0.85rem; color: var(--c-graphite-60);">Aujourd'hui à 11:20</div>
+                <div><strong>Thomas Pastel</strong> a validé la leçon 3 (is_completed = true).</div>
+              </li>
+              <li style="padding-bottom: 0.75rem; border-bottom: 1.5px dashed var(--c-graphite-30);">
+                <div style="font-size: 0.85rem; color: var(--c-graphite-60);">Hier à 18:45</div>
+                <div><strong>Amélie Fusain</strong> s'est inscrite au cours <em>« Design System »</em>.</div>
+              </li>
+              <li>
+                <div style="font-size: 0.85rem; color: var(--c-graphite-60);">Hier à 09:12</div>
+                <div>Nouveau module ajouté au cours <em>« React Concept Lab »</em>.</div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

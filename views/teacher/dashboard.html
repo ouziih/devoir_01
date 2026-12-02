@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Enseignant · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Espace Prof</span>
+        </a>
+
+        <div style="margin-bottom: 1.5rem; padding: 0.5rem 0.75rem; background: var(--c-card); border: 1.5px solid var(--c-graphite); border-radius: 8px;">
+          <div style="font-size: 0.95rem; color: var(--c-graphite-60);">Professeur référent</div>
+          <strong style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite);">Dr. Aly Tall Niang</strong>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li>
+            <a href="dashboard.html" class="sidebar-link active">
+              <span>📊</span> <span>Tableau de bord</span>
+            </a>
+          </li>
+          <li>
+            <a href="cours-liste.html" class="sidebar-link">
+              <span>📖</span> <span>Mes cours & leçons</span>
+            </a>
+          </li>
+          <li>
+            <a href="cours-nouveau.html" class="sidebar-link">
+              <span>✏️</span> <span>Nouveau cours</span>
+            </a>
+          </li>
+          <li>
+            <a href="visios.html" class="sidebar-link">
+              <span>🎥</span> <span>Planning des visios</span>
+            </a>
+          </li>
+          <li>
+            <a href="visio.html" class="sidebar-link">
+              <span>🔴</span> <span>Salle hôte live</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <div style="font-size: 0.9rem; color: var(--c-graphite-60); margin-bottom: 0.5rem;">Basculer d'espace :</div>
+        <div style="display: flex; gap: 0.5rem;">
+          <a href="../learner/dashboard.html" class="btn btn-outline btn-sm">Élève</a>
+          <a href="../admin/dashboard.html" class="btn btn-outline btn-sm">Admin</a>
+          <a href="../public/connexion.html" class="btn btn-danger btn-sm">Sortir</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <span class="sticker sticker-valid">Espace Pédagogique</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <a href="cours-detail.html?id=crs-react-01#tab-inscriptions" class="btn btn-primary btn-sm">+ Inscrire un apprenant</a>
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <div class="sketch-avatar sketch-avatar-lg" style="width: 44px; height: 44px; font-size: 1.3rem;">AN</div>
+            <div>
+              <strong style="font-family: var(--font-title); font-size: 1.3rem;">Dr. Aly Tall Niang</strong>
+              <div style="font-size: 0.85rem; color: var(--c-graphite-60);">aly.niang@cahier.edu</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-container">
+        <!-- Chiffres Clés (KPI) -->
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Suivi des cours & inscriptions directes</div>
+            <h1 style="font-size: 3.25rem;">Tableau de Bord Enseignant</h1>
+          </div>
+          <span style="font-family: var(--font-title); font-size: 1.35rem; color: var(--c-graphite-60);">Session Active</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+          
+          <div class="sk card-tilt-1" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Total Apprenants Inscrits</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-blue); line-height: 1;">
+              48
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-graphite-60); margin-top: 0.5rem;">Inscriptions directes actives</div>
+          </div>
+
+          <div class="sk card-tilt-2" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Cours Publiés</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-graphite); line-height: 1;">
+              2
+            </div>
+            <div style="font-size: 0.95rem; color: var(--c-graphite-60); margin-top: 0.5rem;">React Concept Lab & Algorithmes</div>
+          </div>
+
+          <div class="sk card-tilt-3" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Inscrire un Élève</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-green); line-height: 1; -webkit-text-stroke: 1px var(--c-graphite);">
+              Direct
+            </div>
+            <a href="cours-detail.html?id=crs-react-01" style="font-size: 0.95rem; color: var(--c-blue); margin-top: 0.5rem; display: inline-block;">Gérer les inscriptions →</a>
+          </div>
+
+          <div class="sk card-tilt-4" style="padding: 1.75rem;">
+            <div class="scotch"></div>
+            <div style="font-size: 1.1rem; color: var(--c-graphite-60);">Visio en Direct</div>
+            <div style="font-family: var(--font-title); font-size: 3.5rem; font-weight: 700; color: var(--c-orange); line-height: 1;">
+              Live
+            </div>
+            <a href="visio.html" style="font-size: 0.95rem; color: var(--c-blue); margin-top: 0.5rem; display: inline-block;">Rejoindre la salle hôte →</a>
+          </div>
+
+        </div>
+
+        <!-- Deux Blocs : Apprenants Récents & Avancement des cours -->
+        <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 2.5rem; margin-bottom: 3rem;">
+          
+          <!-- Liste des dernières inscriptions directes -->
+          <div class="sk" style="padding: 2rem;">
+            <div class="scotch scotch-left"></div>
+            <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.25rem;">
+              <h2 style="font-size: 2.1rem;">Dernières Inscriptions au Cours</h2>
+              <a href="cours-detail.html?id=crs-react-01" class="btn btn-outline btn-sm">+ Inscrire</a>
+            </div>
+
+            <div class="sketch-table-wrapper">
+              <table class="sketch-table">
+                <thead>
+                  <tr>
+                    <th>Apprenant</th>
+                    <th>Cours rattaché</th>
+                    <th>Date d'inscription</th>
+                    <th style="text-align: right;">Statut</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>Thomas Pastel</strong>
+                      <div style="font-size: 0.85rem; color: var(--c-graphite-60);">thomas.pastel@cahier.edu</div>
+                    </td>
+                    <td>React Concept Lab</td>
+                    <td>04 oct. 2026</td>
+                    <td style="text-align: right;">
+                      <span class="sticker sticker-accepted">Inscrit ✓</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <strong>Amélie Fusain</strong>
+                      <div style="font-size: 0.85rem; color: var(--c-graphite-60);">amelie.fusain@cahier.edu</div>
+                    </td>
+                    <td>React Concept Lab</td>
+                    <td>05 oct. 2026</td>
+                    <td style="text-align: right;">
+                      <span class="sticker sticker-accepted">Inscrite ✓</span>
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td>
+                      <strong>Julien Aquarelle</strong>
+                      <div style="font-size: 0.85rem; color: var(--c-graphite-60);">julien.aquarelle@cahier.edu</div>
+                    </td>
+                    <td>React Concept Lab</td>
+                    <td>18 oct. 2026</td>
+                    <td style="text-align: right;">
+                      <span class="sticker sticker-accepted">Inscrit ✓</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Avancement moyen des cours -->
+          <div class="sk card-tilt-2" style="padding: 2rem;">
+            <div class="scotch"></div>
+            <h2 style="font-size: 2.1rem; margin-bottom: 1.25rem;">Avancement des Apprenants</h2>
+
+            <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+                  <strong style="font-size: 1.15rem;">React Concept Lab</strong>
+                  <span style="font-family: var(--font-title); font-size: 1.3rem; font-weight: 700; color: var(--c-blue);">60% moyen</span>
+                </div>
+                <div class="sketch-progress">
+                  <div class="sketch-progress-bar" style="width: 60%;"></div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--c-graphite-60); margin-top: 0.25rem;">26 apprenants actifs</div>
+              </div>
+
+              <div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+                  <strong style="font-size: 1.15rem;">Algorithmes & Structures de Données</strong>
+                  <span style="font-family: var(--font-title); font-size: 1.3rem; font-weight: 700; color: var(--c-blue);">35% moyen</span>
+                </div>
+                <div class="sketch-progress">
+                  <div class="sketch-progress-bar" style="width: 35%;"></div>
+                </div>
+                <div style="font-size: 0.9rem; color: var(--c-graphite-60); margin-top: 0.25rem;">22 apprenants actifs</div>
+              </div>
+            </div>
+
+            <!-- Visio active -->
+            <div style="margin-top: 2rem; padding: 1rem; background: var(--c-paper); border: 2px dashed var(--c-graphite); border-radius: 8px;">
+              <span class="sticker sticker-live">Visio en direct</span>
+              <div style="font-family: var(--font-title); font-size: 1.45rem; font-weight: 700; margin: 0.35rem 0;">
+                Atelier Live : Revue de code & composants
+              </div>
+              <p style="font-size: 0.95rem; color: var(--c-graphite-60); margin-bottom: 0.75rem;">18 participants connectés</p>
+              <a href="visio.html" class="btn btn-primary btn-sm" style="width: 100%; justify-content: center;">Rejoindre la salle hôte →</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

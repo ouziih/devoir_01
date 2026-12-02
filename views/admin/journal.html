@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journal d'Activité · Admin · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    <aside class="sidebar">
+      <div>
+        <a href="../public/index.html" class="sidebar-brand">
+          <svg width="30" height="30" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+            <rect x="20" y="15" width="60" height="75" rx="5" />
+            <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+            <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+          </svg>
+          <span>Admin Atelier</span>
+        </a>
+
+        <ul class="sidebar-nav">
+          <li><a href="dashboard.html" class="sidebar-link"><span>⚡</span> <span>Tableau de bord</span></a></li>
+          <li><a href="utilisateurs.html" class="sidebar-link"><span>👥</span> <span>Utilisateurs & Rôles</span></a></li>
+          <li><a href="cours.html" class="sidebar-link"><span>📚</span> <span>Cours &amp; modules</span></a></li>
+          <li><a href="inscriptions.html" class="sidebar-link"><span>📝</span> <span>Inscriptions</span></a></li>
+          <li><a href="visios.html" class="sidebar-link"><span>🎥</span> <span>Visios & Salons</span></a></li>
+          <li><a href="parametres.html" class="sidebar-link"><span>⚙️</span> <span>Paramètres</span></a></li>
+          <li><a href="journal.html" class="sidebar-link active"><span>📜</span> <span>Journal d'activité</span></a></li>
+        </ul>
+      </div>
+
+      <div style="border-top: 2px dashed var(--c-graphite-30); padding-top: 1rem;">
+        <a href="dashboard.html" class="btn btn-outline btn-sm">← Mon dashboard</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <h2 style="font-size: 2rem;">Audit Trail & Logs</h2>
+        <span class="sticker sticker-valid">Journal Inaltérable</span>
+      </header>
+
+      <div class="content-container">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2rem;">
+          <div>
+            <div class="annotation-orange">✏ Traçabilité chronologique des opérations</div>
+            <h1 style="font-size: 3.25rem;">Journal d'Activité</h1>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="showSketchToast('Logs exportés au format CSV.');">Exporter CSV</button>
+        </div>
+
+        <div class="sk" style="padding: 2rem;">
+          <div class="scotch scotch-left"></div>
+          
+          <div class="sketch-table-wrapper">
+            <table class="sketch-table">
+              <thead>
+                <tr>
+                  <th>Horodatage</th>
+                  <th>Utilisateur</th>
+                  <th>Action</th>
+                  <th>Cible</th>
+                  <th>Détails</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>25/11 14:30</code></td>
+                  <td><strong>Prof. Léonard Crayon</strong></td>
+                  <td><span class="sticker sticker-live">Visio</span></td>
+                  <td>Session vis_1</td>
+                  <td>Démarrage de la salle live hôte</td>
+                </tr>
+
+                <tr>
+                  <td><code>25/11 11:20</code></td>
+                  <td><strong>Thomas Pastel</strong></td>
+                  <td><span class="sticker sticker-accepted">Progression</span></td>
+                  <td>Leçon les_3</td>
+                  <td>Leçon marquée terminée (Art du Trait)</td>
+                </tr>
+
+                <tr>
+                  <td><code>24/11 18:45</code></td>
+                  <td><strong>Amélie Fusain</strong></td>
+                  <td><span class="sticker sticker-pending">Inscription</span></td>
+                  <td>Cours crs_2</td>
+                  <td>Demande d'inscription envoyée au professeur</td>
+                </tr>
+
+                <tr>
+                  <td><code>24/11 16:10</code></td>
+                  <td><strong>Claire Fontaine</strong></td>
+                  <td><span class="sticker" style="background:#FFE8D6; color:var(--c-orange);">Admin</span></td>
+                  <td>Utilisateur usr_learner_3</td>
+                  <td>Activation du compte Julien Aquarelle</td>
+                </tr>
+
+                <tr>
+                  <td><code>23/11 09:12</code></td>
+                  <td><strong>Claire Fontaine</strong></td>
+                  <td><span class="sticker" style="background:#FFE8D6; color:var(--c-orange);">Admin</span></td>
+                  <td>Catégorie cat_4</td>
+                  <td>Création de la catégorie Illustration Digitale</td>
+                </tr>
+
+                <tr>
+                  <td><code>20/11 11:30</code></td>
+                  <td><strong>Prof. Léonard Crayon</strong></td>
+                  <td><span class="sticker sticker-completed">Visio</span></td>
+                  <td>Session vis_3</td>
+                  <td>Fin de la session live Q&A et archivage</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>

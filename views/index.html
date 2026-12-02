@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portail des Vues · Plateforme « Cahier de Croquis »</title>
+  <link rel="stylesheet" href="css/sketch-system.css">
+  <style>
+    .portal-hero {
+      text-align: center;
+      padding: 3.5rem 1.5rem 2.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 2.5rem;
+      max-width: 1360px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+    .view-card {
+      padding: 2.25rem 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .view-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 1.5rem 0;
+    }
+    .view-link-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.85rem;
+      background: var(--c-paper);
+      border: 1.5px solid var(--c-graphite);
+      border-radius: 6px;
+      text-decoration: none;
+      color: var(--c-graphite);
+      font-size: 1.1rem;
+      transition: all 0.15s ease;
+    }
+    .view-link-item:hover {
+      background: #FFFFFF;
+      border-color: var(--c-blue);
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body class="public-notebook">
+
+  <!-- En-tête Global -->
+  <header style="max-width: 1360px; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px dashed var(--c-graphite-30);">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <svg width="34" height="34" viewBox="0 0 100 100" fill="none" stroke="var(--c-graphite)" stroke-width="6" stroke-linecap="round" style="filter: url(#rough);">
+        <rect x="20" y="15" width="60" height="75" rx="5" />
+        <line x1="12" y1="28" x2="28" y2="28" stroke="var(--c-blue)" stroke-width="7" />
+        <line x1="12" y1="50" x2="28" y2="50" stroke="var(--c-blue)" stroke-width="7" />
+        <line x1="12" y1="72" x2="28" y2="72" stroke="var(--c-blue)" stroke-width="7" />
+      </svg>
+      <span style="font-family: var(--font-title); font-size: 2.2rem; font-weight: 700;">
+        Cahier de Croquis · Index des Vues Front-End
+      </span>
+    </div>
+
+    <div style="display: flex; gap: 1rem; align-items: center;">
+      <a href="design-system.html" class="btn btn-secondary btn-sm">🎨 Voir le Design System</a>
+      <a href="public/index.html" class="btn btn-primary btn-sm">Site Public →</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Présentation -->
+    <div class="portal-hero">
+      <div class="annotation-orange" style="margin-bottom: 0.5rem;">
+        ★ Schéma relationnel aligné (image.png) · Inscriptions directes
+      </div>
+      <h1 style="font-size: 3.8rem; margin-bottom: 1rem;">
+        Portail de Recette des Vues
+      </h1>
+      <p style="font-size: 1.4rem; color: var(--c-graphite); line-height: 1.6;">
+        Toutes les pages de la plateforme ont été générées en pur <strong>HTML5 / CSS3 / JavaScript</strong>. La grammaire visuelle « Cahier de Croquis » habille une véritable plateforme e-learning modulaire (Web, Algorithmes, Design, Backend).
+      </p>
+      
+      <div style="margin-top: 1.5rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <span class="sticker sticker-valid">Modèle Relationnel : users, courses, modules, lessons, enrollments, lesson_progress</span>
+        <span class="sticker sticker-accepted">Règle : Inscription Directe (Pas d'attente de validation prof)</span>
+        <span class="sticker sticker-completed">Enseignant : Peut inscrire lui-même un apprenant</span>
+      </div>
+    </div>
+
+    <!-- Grille des Rôles et Pages -->
+    <div class="roles-grid">
+      
+      <!-- CARTE 1 : PAGES PUBLIQUES & AUTH -->
+      <div class="sk card-tilt-1 card-interactive view-card">
+        <div class="scotch"></div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="sticker sticker-draft">Accès Libre</span>
+            <span style="font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">6 pages</span>
+          </div>
+          <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: var(--c-blue);">
+            Public & Authentification
+          </h2>
+          <p style="color: var(--c-graphite-60); font-size: 1.05rem;">
+            Pages avec marge rouge discrète façon cahier Seyès.
+          </p>
+
+          <ul class="view-list">
+            <li>
+              <a href="public/index.html" class="view-link-item">
+                <span><strong>/</strong> Accueil de la plateforme</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="public/connexion.html" class="view-link-item">
+                <span><strong>/connexion</strong> Se connecter</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="public/inscription.html" class="view-link-item">
+                <span><strong>/inscription</strong> Choix Learner/Teacher</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="public/mot-de-passe-oublie.html" class="view-link-item">
+                <span><strong>/mot-de-passe-oublie</strong> Récupération</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="public/403.html" class="view-link-item">
+                <span><strong>/403</strong> Accès interdit (cadenas sketch)</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="public/404.html" class="view-link-item">
+                <span><strong>/404</strong> Page introuvable (crayon cassé)</span>
+                <span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="public/index.html" class="btn btn-outline" style="justify-content: center;">
+          Tester le parcours public →
+        </a>
+      </div>
+
+      <!-- CARTE 2 : ESPACE APPRENANT (LEARNER) -->
+      <div class="sk card-tilt-2 card-interactive view-card">
+        <div class="scotch"></div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="sticker sticker-valid">Rôle Learner</span>
+            <span style="font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">7 pages</span>
+          </div>
+          <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: var(--c-graphite);">
+            Espace Apprenant
+          </h2>
+          <p style="color: var(--c-graphite-60); font-size: 1.05rem;">
+            Inscription immédiate en 1 clic, suivi des leçons validées (lesson_progress) et visios.
+          </p>
+
+          <ul class="view-list">
+            <li>
+              <a href="learner/dashboard.html" class="view-link-item">
+                <span><strong>/app/dashboard</strong> Tableau de bord élève</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/catalogue.html" class="view-link-item">
+                <span><strong>/app/cours</strong> Catalogue & inscription directe</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/cours-detail.html?id=crs-react-01" class="view-link-item">
+                <span><strong>/app/cours/:id</strong> Fiche cours & inscription</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/mes-cours.html" class="view-link-item">
+                <span><strong>/app/mes-cours</strong> Mes cours actifs</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/progression.html" class="view-link-item">
+                <span><strong>/app/progression</strong> Bilan & leçons validées</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/lecon.html?id=crs-react-01&lid=les-r4" class="view-link-item">
+                <span><strong>/app/cours/:id/lecon/:lid</strong> Lecteur DM Sans</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="learner/visio.html" class="view-link-item">
+                <span><strong>/app/visio/:id</strong> Salle de visio élève</span>
+                <span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="learner/dashboard.html" class="btn btn-primary" style="justify-content: center;">
+          Entrer en tant qu'Apprenant →
+        </a>
+      </div>
+
+      <!-- CARTE 3 : ESPACE ENSEIGNANT (TEACHER) -->
+      <div class="sk card-tilt-3 card-interactive view-card">
+        <div class="scotch"></div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="sticker sticker-accepted">Rôle Teacher</span>
+            <span style="font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">6 pages</span>
+          </div>
+          <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: var(--c-graphite);">
+            Espace Enseignant
+          </h2>
+          <p style="color: var(--c-graphite-60); font-size: 1.05rem;">
+            Gestion des cours, ajout de modules/leçons, inscription directe d'apprenants et animation des visios.
+          </p>
+
+          <ul class="view-list">
+            <li>
+              <a href="teacher/dashboard.html" class="view-link-item">
+                <span><strong>/enseignant/dashboard</strong> KPI & inscrits</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="teacher/cours-liste.html" class="view-link-item">
+                <span><strong>/enseignant/cours</strong> Liste de mes cours</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="teacher/cours-nouveau.html" class="view-link-item">
+                <span><strong>/enseignant/cours/nouveau</strong> Nouveau cours</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="teacher/cours-detail.html?id=crs-react-01" class="view-link-item">
+                <span><strong>/enseignant/cours/:id</strong> 4 Onglets & Inscription manuelle</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="teacher/visios.html" class="view-link-item">
+                <span><strong>/enseignant/visios</strong> Planning & sessions</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="teacher/visio.html" class="view-link-item">
+                <span><strong>/enseignant/visio/:id</strong> Salle hôte prof</span>
+                <span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="teacher/dashboard.html" class="btn btn-secondary" style="justify-content: center;">
+          Entrer en tant qu'Enseignant →
+        </a>
+      </div>
+
+      <!-- CARTE 4 : CONSOLE ADMIN -->
+      <div class="sk card-tilt-4 card-interactive view-card">
+        <div class="scotch"></div>
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="sticker" style="background: #FFE8D6; color: var(--c-orange); border-color: var(--c-orange);">Rôle Admin</span>
+            <span style="font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">8 pages</span>
+          </div>
+          <h2 style="font-size: 2.2rem; margin-top: 0.5rem; color: var(--c-orange);">
+            Administration Globale
+          </h2>
+          <p style="color: var(--c-graphite-60); font-size: 1.05rem;">
+            Gestion des utilisateurs, validation cours (draft/published), inscriptions globales et logs.
+          </p>
+
+          <ul class="view-list">
+            <li>
+              <a href="admin/dashboard.html" class="view-link-item">
+                <span><strong>/admin/dashboard</strong> Statistiques globales</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/utilisateurs.html" class="view-link-item">
+                <span><strong>/admin/utilisateurs</strong> Gestion des comptes</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/cours.html" class="view-link-item">
+                <span><strong>/admin/cours</strong> Modération des cours</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/inscriptions.html" class="view-link-item">
+                <span><strong>/admin/inscriptions</strong> Registre enrollments</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/visios.html" class="view-link-item">
+                <span><strong>/admin/visios</strong> Supervision WebRTC</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/parametres.html" class="view-link-item">
+                <span><strong>/admin/parametres</strong> Configuration atelier</span>
+                <span>↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="admin/journal.html" class="view-link-item">
+                <span><strong>/admin/journal</strong> Journal d'activité (logs)</span>
+                <span>↗</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <a href="admin/dashboard.html" class="btn btn-outline" style="justify-content: center;">
+          Entrer en Console Admin →
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Note d'intégration pour le développeur React -->
+    <div class="sk" style="max-width: 1000px; margin: 0 auto 5rem; padding: 2.5rem; background: #FFFCE8; border: 2.5px solid var(--c-graphite);">
+      <div class="scotch"></div>
+      <div class="annotation-orange" style="margin-bottom: 0.5rem;">
+        ★ Schéma relationnel respecté à 100%
+      </div>
+      <h2 style="font-size: 2.4rem; margin-bottom: 0.75rem;">
+        Guide d'Intégration & Correspondance avec votre Back-End
+      </h2>
+      <p style="font-size: 1.25rem; line-height: 1.6;">
+        Toutes les vues sont alignées sur votre schéma relationnel (UUID) :
+      </p>
+
+      <ul style="margin: 1.25rem 0 1.5rem 1.5rem; font-size: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem;">
+        <li><strong><code>users</code> :</strong> Rôles <code>admin</code>, <code>teacher</code>, <code>learner</code> avec statut de vérification <code>email_verified_at</code>.</li>
+        <li><strong><code>courses</code> :</strong> Clé étrangère <code>teacher_id</code>, statuts <code>draft</code> et <code>published</code>, soft delete <code>deleted_at</code>.</li>
+        <li><strong><code>modules</code> & <code>lessons</code> :</strong> Ordonnancement par clé <code>order</code> (INT), hiérarchie <code>course_id</code> &rarr; <code>module_id</code>.</li>
+        <li><strong><code>enrollments</code> :</strong> Inscription directe (unicité <code>user_id + course_id</code>). Aucun statut d'attente à valider par le professeur. L'enseignant peut inscrire directement un apprenant via l'onglet dédié.</li>
+        <li><strong><code>lesson_progress</code> :</strong> Statut booléen <code>is_completed</code> avec horodatage <code>completed_at</code>.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer style="background: #EFE7D4; border-top: 2.5px solid var(--c-graphite); margin-top: 4rem; padding: 3.5rem 2rem 2.5rem;">
+    <div style="max-width: 1360px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; margin-bottom: 2.5rem;">
+        <div>
+          <div style="font-family: var(--font-title); font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem;">
+            Cahier de Croquis · Portail de Recette
+          </div>
+          <p style="font-size: 1.15rem; color: var(--c-graphite); line-height: 1.6;">
+            Plateforme e-learning complète en pur HTML/CSS/JS modulaire. Prête pour l'intégration de vos composants React et le branchement sur vos routes d'API backend.
+          </p>
+        </div>
+
+        <div>
+          <div style="font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--c-blue);">
+            Parcours Apprenant
+          </div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.05rem;">
+            <li><a href="learner/dashboard.html">Tableau de bord</a></li>
+            <li><a href="learner/catalogue.html">Catalogue & Inscription</a></li>
+            <li><a href="learner/mes-cours.html">Mes cours actifs</a></li>
+            <li><a href="learner/lecon.html?id=crs-react-01&lid=les-r4">Lecteur de leçon</a></li>
+            <li><a href="learner/visio.html">Salle visio direct</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--c-graphite);">
+            Parcours Enseignant
+          </div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.05rem;">
+            <li><a href="teacher/dashboard.html">Tableau de bord prof</a></li>
+            <li><a href="teacher/cours-liste.html">Liste des formations</a></li>
+            <li><a href="teacher/cours-detail.html?id=crs-react-01">Éditeur & Inscriptions</a></li>
+            <li><a href="teacher/visios.html">Planning des sessions</a></li>
+            <li><a href="teacher/visio.html">Salle hôte live</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="font-family: var(--font-title); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--c-orange);">
+            Console & Outils
+          </div>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.4rem; font-size: 1.05rem;">
+            <li><a href="admin/dashboard.html">Dashboard Admin</a></li>
+            <li><a href="admin/inscriptions.html">Registre enrollments</a></li>
+            <li><a href="design-system.html">Design System Showcase</a></li>
+            <li><a href="public/index.html">Site public d'accueil</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="border-top: 1.5px dashed var(--c-graphite-30); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 1rem; color: var(--c-graphite-60);">
+        <div>© 2026 Cahier de Croquis · Schéma relationnel adapté à <code>image.png</code>.</div>
+        <div style="display: flex; gap: 1.25rem;">
+          <a href="public/connexion.html">Connexion</a>
+          <a href="public/inscription.html">Inscription</a>
+          <a href="public/404.html">Page 404</a>
+          <a href="public/403.html">Page 403</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/sketch-app.js"></script>
+</body>
+</html>

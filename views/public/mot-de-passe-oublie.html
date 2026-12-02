@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mot de passe oublié · Cahier de Croquis</title>
+  <link rel="stylesheet" href="../css/sketch-system.css">
+</head>
+<body class="public-notebook">
+
+  <div style="min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;">
+    <header style="padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center;">
+      <a href="index.html" style="font-family: var(--font-title); font-size: 2rem; font-weight: 700; color: var(--c-graphite); text-decoration: none;">
+        ← Cahier de Croquis
+      </a>
+      <a href="connexion.html" class="btn btn-outline btn-sm">Retour connexion</a>
+    </header>
+
+    <main style="max-width: 480px; width: 100%; margin: 3rem auto; padding: 0 1.5rem;">
+      <div class="sk card-tilt-1" style="padding: 2.75rem 2.25rem; position: relative;">
+        <div class="scotch"></div>
+        <div class="annotation-orange" style="margin-bottom: 0.5rem;">
+          ✏ Retrouver l'accès au carnet
+        </div>
+        <h1 style="font-size: 2.85rem; margin-bottom: 0.5rem;">Mine égarée ?</h1>
+        <p style="color: var(--c-graphite-60); margin-bottom: 2rem;">
+          Entrez votre adresse email. Nous vous enverrons un lien manuscrit pour définir un nouveau mot de passe.
+        </p>
+
+        <form onsubmit="event.preventDefault(); showSketchToast('Lien de réinitialisation envoyé à votre adresse !'); setTimeout(() => { window.location.href = 'connexion.html'; }, 2000);">
+          <div class="field-group">
+            <label class="field-label" for="reset-email">Adresse e-mail enregistrée</label>
+            <input type="email" id="reset-email" class="field-input" placeholder="nom@exemple.com" required value="thomas@cahier.edu">
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 1.45rem; padding: 0.65rem; margin-top: 1rem;">
+            Envoyer les instructions →
+          </button>
+        </form>
+
+        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--c-graphite-30); text-align: center;">
+          <a href="connexion.html" class="btn btn-outline btn-sm">← Annuler et revenir à la connexion</a>
+        </div>
+      </div>
+    </main>
+
+    <footer style="text-align: center; padding: 2rem; font-family: var(--font-title); font-size: 1.25rem; color: var(--c-graphite-60);">
+      Cahier de Croquis · Récupération de compte
+    </footer>
+  </div>
+
+  <script src="../js/sketch-app.js"></script>
+</body>
+</html>
